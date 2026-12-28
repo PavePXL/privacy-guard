@@ -84,5 +84,5 @@ pytest --cov=app --cov-report=term-missing
 
 ## Team & Lizenz
 
-* **Team:** Johann, Adam, Genie
+* **Team:** Johannes, Adam, Gina
 * **Lizenz:** MIT License
