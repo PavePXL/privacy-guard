@@ -1,0 +1,46 @@
+@startuml PrivacyGuard_Activity_ConflictResolution
+skinparam shadowing false
+skinparam activity {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    ArrowColor #475569
+    DiamondBackgroundColor #E2E8F0
+    DiamondBorderColor #334155
+}
+
+title Aktivitaetsdiagramm: Konfliktaufloesung bei ueberlappenden PII-Treffern (FA-17)
+
+start
+
+:Rohe Fundstellen (raw_findings)\nvon RecognizerRegistry empfangen;
+
+if (Liste leer?) then (ja)
+    :Leere Liste zurueckgeben;
+    stop
+else (nein)
+endif
+
+:Allowlist-Eintraege herausfiltern (FA-15);
+:Treffer unter min_confidence entfernen (FA-18);
+
+:Treffer sortieren nach:
+1. start (aufsteigend)
+2. Laenge (end - start) (absteigend)
+3. confidence (absteigend)
+4. Typ-Prioritaet (IBAN > CC > EMAIL > IP);
+
+:accepted = []\nlast_end = -1;
+
+while (Weitere Fundstelle candidate vorhanden?) is (ja)
+    if (candidate.start >= last_end?) then (ja - keine Ueberlappung)
+        :candidate zu accepted hinzufuegen;
+        :last_end = candidate.end;
+    else (nein - Ueberlappung erkannt)
+        :candidate verwerfen\n(vorheriger Treffer ist laenger\noder hat hoehere Prioritaet);
+    endif
+endwhile (nein)
+
+:Konfliktfreie Liste accepted\nan AnonymizerEngine uebergeben;
+
+stop
+@enduml

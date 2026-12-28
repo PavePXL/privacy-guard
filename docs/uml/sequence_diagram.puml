@@ -1,0 +1,84 @@
+@startuml PrivacyGuard_SequenceDiagram
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #334155
+    ActorBorderColor #0F172A
+    LifeLineBorderColor #64748B
+    ParticipantBackgroundColor #F8FAFC
+    ParticipantBorderColor #334155
+}
+
+actor "Endnutzer /\nAPI-Client" as Client
+participant "FastAPIRouter\n(/api/v1/anonymize)" as API
+participant "PrivacyGuardFacade\n<<Facade>>" as Facade
+participant "InputValidator" as Validator
+participant "RecognizerRegistry\n<<Registry>>" as Registry
+participant "ConflictResolver" as Resolver
+participant "StrategyFactory\n<<Factory>>" as Factory
+participant "AnonymizerEngine\n<<Context>>" as Engine
+participant "AnonymizationStrategy\n<<Strategy>>" as Strategy
+participant "AuditBuilder" as Audit
+
+Client -> API : POST /api/v1/anonymize\n(text, default_strategy, strategies_by_type, allowlist)
+activate API
+
+API -> Facade : anonymize(request)
+activate Facade
+
+Facade -> Validator : validate_text(text)
+activate Validator
+alt Text > 50.000 Zeichen
+    Validator --> Facade : raise TextLimitExceededError
+    Facade --> API : TextLimitExceededError
+    API --> Client : HTTP 413 Payload Too Large\n{"error_code": "TEXT_LIMIT_EXCEEDED"}
+else Text gueltig
+    Validator --> Facade : OK
+    deactivate Validator
+
+    Facade -> Factory : create(strategy_name, ephemeral_salt)
+    activate Factory
+    alt Unbekannte Strategie
+        Factory --> Facade : raise InvalidStrategyError
+        Facade --> API : InvalidStrategyError
+        API --> Client : HTTP 400 Bad Request\n{"error_code": "INVALID_STRATEGY"}
+    else Strategien gueltig
+        Factory --> Facade : default_strategy, strategies_by_type
+        deactivate Factory
+
+        Facade -> Registry : analyze_all(text)
+        activate Registry
+        Registry --> Facade : raw_findings: list[Finding]
+        deactivate Registry
+
+        Facade -> Resolver : filter_allowlist(raw_findings, allowlist)
+        activate Resolver
+        Resolver -> Resolver : filter_confidence(findings, min_confidence)
+        Resolver -> Resolver : resolve_overlaps(findings)
+        Resolver --> Facade : clean_findings: list[Finding]
+        deactivate Resolver
+
+        Facade -> Engine : anonymize(text, clean_findings, strategies)
+        activate Engine
+        loop fuer jedes Finding (absteigend nach start-Index)
+            Engine -> Strategy : anonymize(finding.text, finding.entity_type)
+            activate Strategy
+            Strategy --> Engine : replacement: str
+            deactivate Strategy
+        end
+        Engine --> Facade : anonymized_text: str
+        deactivate Engine
+
+        Facade -> Audit : build(clean_findings, processing_time_ms)
+        activate Audit
+        Audit --> Facade : summary: AuditSummary
+        deactivate Audit
+
+        Facade --> API : AnonymizeResult(anonymized_text, summary)
+        deactivate Facade
+
+        API --> Client : HTTP 200 OK\n{anonymized_text, summary}
+    end
+end
+deactivate API
+
+@enduml

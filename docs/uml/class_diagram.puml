@@ -1,0 +1,183 @@
+@startuml PrivacyGuard_ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    HeaderBackgroundColor #E2E8F0
+    FontColor #0F172A
+}
+
+package "api" {
+    class FastAPIRouter {
+        +health() : dict
+        +scan(payload: ScanRequest) : ScanResponse
+        +anonymize(payload: AnonymizeRequest) : AnonymizeResponse
+        +anonymize_file(file: UploadFile) : AnonymizeResponse
+    }
+}
+
+package "core.models" {
+    enum EntityType {
+        EMAIL
+        IBAN
+        CREDIT_CARD
+        IP_ADDRESS
+    }
+
+    class Finding {
+        +entity_type: EntityType
+        +text: str
+        +start: int
+        +end: int
+        +confidence: float
+        +length() : int
+    }
+
+    class AuditSummary {
+        +total_findings: int
+        +counts_by_type: dict[EntityType, int]
+        +processing_time_ms: float
+    }
+
+    class ScanResult {
+        +findings: list[Finding]
+        +summary: AuditSummary
+    }
+
+    class AnonymizeResult {
+        +anonymized_text: str
+        +summary: AuditSummary
+    }
+}
+
+package "core.facade" {
+    class PrivacyGuardFacade <<Facade>> {
+        -validator: InputValidator
+        -registry: RecognizerRegistry
+        -resolver: ConflictResolver
+        -engine: AnonymizerEngine
+        -strategy_factory: StrategyFactory
+        -audit_builder: AuditBuilder
+        +scan(text: str, allowlist: list[str], min_confidence: float) : ScanResult
+        +anonymize(text: str, default_strategy: str, strategies_by_type: dict[EntityType, str], allowlist: list[str], min_confidence: float) : AnonymizeResult
+    }
+}
+
+package "core.pipeline" {
+    class InputValidator {
+        -max_chars: int = 50000
+        +validate_text(text: str) : None
+        +validate_allowlist(allowlist: list[str]) : None
+    }
+
+    class ConflictResolver {
+        -type_priority: dict[EntityType, int]
+        +filter_allowlist(findings: list[Finding], allowlist: list[str]) : list[Finding]
+        +filter_confidence(findings: list[Finding], min_confidence: float) : list[Finding]
+        +resolve_overlaps(findings: list[Finding]) : list[Finding]
+    }
+
+    class AuditBuilder {
+        +build(findings: list[Finding], processing_time_ms: float) : AuditSummary
+    }
+}
+
+package "core.recognizers" {
+    class RecognizerRegistry <<Registry>> {
+        -recognizers: list[BaseRecognizer]
+        +register(recognizer: BaseRecognizer) : None
+        +analyze_all(text: str) : list[Finding]
+    }
+
+    abstract class BaseRecognizer {
+        +entity_type: EntityType
+        +{abstract} analyze(text: str) : list[Finding]
+    }
+
+    class EmailRecognizer {
+        -pattern: Pattern
+        +analyze(text: str) : list[Finding]
+    }
+
+    class IbanRecognizer {
+        -pattern: Pattern
+        +analyze(text: str) : list[Finding]
+        -validate_mod97(iban: str) : bool
+    }
+
+    class CreditCardRecognizer {
+        -pattern: Pattern
+        +analyze(text: str) : list[Finding]
+        -validate_luhn(number: str) : bool
+    }
+
+    class IpAddressRecognizer {
+        -ipv4_pattern: Pattern
+        -ipv6_pattern: Pattern
+        +analyze(text: str) : list[Finding]
+    }
+}
+
+package "core.anonymizers" {
+    class AnonymizerEngine <<Context>> {
+        +anonymize(text: str, findings: list[Finding], default_strategy: AnonymizationStrategy, strategies_by_type: dict[EntityType, AnonymizationStrategy]) : str
+    }
+
+    class StrategyFactory <<Factory>> {
+        +create(strategy_name: str, request_salt: bytes) : AnonymizationStrategy
+    }
+
+    abstract class AnonymizationStrategy <<Strategy>> {
+        +{abstract} anonymize(value: str, entity_type: EntityType) : str
+    }
+
+    class MaskStrategy <<ConcreteStrategy>> {
+        -mask_char: str = "*"
+        +anonymize(value: str, entity_type: EntityType) : str
+    }
+
+    class ReplaceStrategy <<ConcreteStrategy>> {
+        +anonymize(value: str, entity_type: EntityType) : str
+    }
+
+    class HashStrategy <<ConcreteStrategy>> {
+        -salt: bytes
+        +anonymize(value: str, entity_type: EntityType) : str
+    }
+
+    class RedactStrategy <<ConcreteStrategy>> {
+        +anonymize(value: str, entity_type: EntityType) : str
+    }
+}
+
+' Beziehungen
+FastAPIRouter --> "1" PrivacyGuardFacade : uses
+
+PrivacyGuardFacade *-- "1" InputValidator
+PrivacyGuardFacade *-- "1" RecognizerRegistry
+PrivacyGuardFacade *-- "1" ConflictResolver
+PrivacyGuardFacade *-- "1" AnonymizerEngine
+PrivacyGuardFacade *-- "1" StrategyFactory
+PrivacyGuardFacade *-- "1" AuditBuilder
+
+RecognizerRegistry o-- "1..*" BaseRecognizer : manages
+BaseRecognizer <|-- EmailRecognizer
+BaseRecognizer <|-- IbanRecognizer
+BaseRecognizer <|-- CreditCardRecognizer
+BaseRecognizer <|-- IpAddressRecognizer
+
+AnonymizerEngine --> "1..*" AnonymizationStrategy : delegates to
+StrategyFactory ..> AnonymizationStrategy : creates
+AnonymizationStrategy <|-- MaskStrategy
+AnonymizationStrategy <|-- ReplaceStrategy
+AnonymizationStrategy <|-- HashStrategy
+AnonymizationStrategy <|-- RedactStrategy
+
+Finding --> "1" EntityType
+ScanResult *-- "0..*" Finding
+ScanResult *-- "1" AuditSummary
+AnonymizeResult *-- "1" AuditSummary
+
+@enduml
