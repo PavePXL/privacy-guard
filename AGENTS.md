@@ -56,11 +56,14 @@ privacy-guard/
 ├── docs/
 │   ├── 01_anforderungsanalyse.md
 │   ├── 02_loesungskonzept.md
+│   ├── assets/
+│   │   └── wireframe_ui.svg
 │   └── uml/
-│       ├── use_cases.puml
-│       ├── class_diagram.puml
-│       ├── sequence_diagram.puml
-│       └── activity_conflict_resolution.puml
+│       ├── architecture_overview.puml (.svg)
+│       ├── use_cases.puml (.svg)
+│       ├── class_diagram.puml (.svg)
+│       ├── sequence_diagram.puml (.svg)
+│       └── activity_conflict_resolution.puml (.svg)
 ├── app/
 │   ├── main.py
 │   ├── api/

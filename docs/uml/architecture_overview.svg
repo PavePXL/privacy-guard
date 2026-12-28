@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="805px" preserveAspectRatio="none" style="width:924px;height:805px;" version="1.1" viewBox="0 0 924 805" width="924px" zoomAndPan="magnify"><defs/><g><!--MD5=[4499c58aefeb8777a4ef8729a6b9746a]
+cluster L1--><polygon fill="#FFFFFF" points="30,32.5,200,32.5,207,54.5986,460,54.5986,460,167.5,30,167.5,30,32.5" style="stroke: #64748B; stroke-width: 1.5;"/><line style="stroke: #64748B; stroke-width: 1.5;" x1="30" x2="207" y1="54.5986" y2="54.5986"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="164" x="34" y="47.6318">1. Präsentationsschicht</text><!--MD5=[30107c386ad61863a1077fa9b8608265]
+cluster L2--><polygon fill="#FFFFFF" points="86,231.5,187,231.5,194,253.5986,484,253.5986,484,366.5,86,366.5,86,231.5" style="stroke: #64748B; stroke-width: 1.5;"/><line style="stroke: #64748B; stroke-width: 1.5;" x1="86" x2="194" y1="253.5986" y2="253.5986"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="95" x="90" y="246.6318">2. API-Schicht</text><!--MD5=[34c507e18fc183d68ebbdf9f74fe0bb7]
+cluster L3--><polygon fill="#FFFFFF" points="111,422.5,312,422.5,319,444.5986,467,444.5986,467,525.5,111,525.5,111,422.5" style="stroke: #64748B; stroke-width: 1.5;"/><line style="stroke: #64748B; stroke-width: 1.5;" x1="111" x2="319" y1="444.5986" y2="444.5986"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="195" x="115" y="437.6318">3. Service- / Facade-Schicht</text><!--MD5=[faba4da492b916cef897e57c3e88ce83]
+cluster L4--><polygon fill="#FFFFFF" points="190,558.5,511,558.5,518,580.5986,721,580.5986,721,793,190,793,190,558.5" style="stroke: #64748B; stroke-width: 1.5;"/><line style="stroke: #64748B; stroke-width: 1.5;" x1="190" x2="518" y1="580.5986" y2="580.5986"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="315" x="194" y="573.6318">4. Domain- / Core-Pipeline (Pipes-and-Filters)</text><!--MD5=[cda190aec85529d7ef2e1486252d4310]
+entity WebUI--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="195" x="61.5" y="75.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="46" x="71.5" y="98.6318">Web-UI</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="175" x="71.5" y="114.7305">(HTML5 / CSS3 / Vanilla JS,</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="94" x="71.5" y="130.8291">WCAG 2.1 AA)</text><!--MD5=[ef2d146e090650fe540f48b2c5b63fc4]
+entity RestClient--><rect fill="#F8FAFC" height="52.1973" style="stroke: #334155; stroke-width: 1.5;" width="157" x="278.5" y="83.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="137" x="288.5" y="106.6318">Externe REST-Clients</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="123" x="288.5" y="122.7305">(Skripte / Pipelines)</text><!--MD5=[0e733775df09bd2f1838a1aee4702033]
+entity ApiLayer--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="343" x="117.5" y="274.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="281" x="127.5" y="297.6318">FastAPI-Router, Pydantic v2 und Middleware</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="323" x="127.5" y="313.7305">/api/v1/health | /scan | /anonymize | /files/anonymize</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="270" x="127.5" y="329.8291">Exception-Handler und 1-MB-Payload-Limit</text><!--MD5=[357fd290d6d8e94ce72ad39a52621995]
+entity FacadeLayer--><rect fill="#F8FAFC" height="52.1973" style="stroke: #334155; stroke-width: 1.5;" width="324" x="127" y="457.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="202" x="137" y="480.6318">PrivacyGuardFacade «Facade»</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="304" x="137" y="496.7305">Kapselt den Workflow für API und optionales CLI</text><!--MD5=[51a390e7b08849a563485b1a3783e5d5]
+entity F1--><rect fill="#F8FAFC" height="52.1973" style="stroke: #334155; stroke-width: 1.5;" width="166" x="206" y="601.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="114" x="216" y="624.6318">Filter 1: Validation</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="146" x="216" y="640.7305">50.000 Zeichen, UTF-8</text><!--MD5=[fc2ea6184d7eeff6089e30f93bbb7e6e]
+entity F2--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="153" x="394.5" y="593.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="404.5" y="616.6318">Filter 2: Detection</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="123" x="404.5" y="632.7305">RecognizerRegistry</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="133" x="404.5" y="648.8291">(E-Mail, IBAN, KK, IP)</text><!--MD5=[1513ecefc9a925df268ab2a7bd7ec49f]
+entity F3--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="135" x="569.5" y="593.5"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="103" x="579.5" y="616.6318">Filter 3: Filtering</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="77" x="579.5" y="632.7305">Allowlist und</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="115" x="579.5" y="648.8291">Konfidenzschwelle</text><!--MD5=[047e81973b661d20d2e62cb92c2c3d67]
+entity F4--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="139" x="565.5" y="709"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="119" x="575.5" y="732.1318">Filter 4: Resolution</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="108" x="575.5" y="748.2305">Konfliktauflösung</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="49" x="575.5" y="764.3291">(FA-17)</text><!--MD5=[0c4fdc3464e0bb8ec2fe16c9c6a93b09]
+entity F5--><rect fill="#F8FAFC" height="68.2959" style="stroke: #334155; stroke-width: 1.5;" width="199" x="344.5" y="709"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="125" x="354.5" y="732.1318">Filter 5: Anonymizer</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="131" x="354.5" y="748.2305">Strategy Pattern und</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="179" x="354.5" y="764.3291">Reverse-Index-Replacement</text><path d="M737.5,700.5 L737.5,739 L704.77,743 L737.5,747 L737.5,785.2437 A0,0 0 0 0 737.5,785.2437 L912.5,785.2437 A0,0 0 0 0 912.5,785.2437 L912.5,710.5 L902.5,700.5 L737.5,700.5 A0,0 0 0 0 737.5,700.5 " fill="#F1F5F9" style="stroke: #64748B; stroke-width: 1.0;"/><path d="M902.5,700.5 L902.5,710.5 L912.5,710.5 L902.5,700.5 " fill="#F1F5F9" style="stroke: #64748B; stroke-width: 1.0;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="144" x="743.5" y="717.6938">Zero-Retention (NFA-08):</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="154" x="743.5" y="732.6426">Verarbeitung nur im RAM -</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="136" x="743.5" y="747.5913">keine Datenbank, keine</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="138" x="743.5" y="762.54">temporären Dateien und</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="136" x="743.5" y="777.4888">kein Rohdaten-Logging.</text><!--MD5=[5c3eb1cb64dfb68cc1366ef0fb2662ab]
+link WebUI to ApiLayer--><path d="M214.01,143.64 C239.29,160 265.35,178.89 273,191.5 C287.12,214.79 290.84,245.47 291.18,269.43 " fill="none" id="WebUI-&gt;ApiLayer" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="291.21,274.44,295.1843,265.4286,291.1957,269.44,287.1843,265.4515,291.21,274.44" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[636aadf8937efae9b7603d40c71e16f3]
+link RestClient to ApiLayer--><path d="M348.25,135.85 C336.58,169.67 315.81,229.83 302.22,269.19 " fill="none" id="RestClient-&gt;ApiLayer" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="300.44,274.36,307.1594,267.1594,302.0726,269.634,299.5979,264.5472,300.44,274.36" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[78071b9655e1d2df655a482f57934b02]
+link L1 to L2--><path d="M33.1957,167.7939 C33.2379,170.435 33.3236,173.1029 33.4602,175.782 C34.0063,186.4988 35.365,197.3975 38,207.5 C44.23,231.375 57.5625,255.5825 69.6563,274.1988 C75.7031,283.5069 81.4403,291.4172 85.8252,297.1892 " fill="none" id="L1-&gt;L2" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="85.8252,297.1892,83.5661,287.603,82.8006,293.2078,77.1957,292.4423,85.8252,297.1892" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#334155" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="232" x="39" y="204.6938">HTTP / JSON (max. 1 MB → HTTP 413)</text><!--MD5=[1ea7ef4c16a7a3fc2e5b5250253f5176]
+link ApiLayer to FacadeLayer--><path d="M289,342.86 C289,374.51 289,421.66 289,452.24 " fill="none" id="ApiLayer-&gt;FacadeLayer" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="289,457.38,293,448.38,289,452.38,285,448.38,289,457.38" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#334155" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="112" x="290" y="403.6938">Methodenaufruf (DI)</text><!--MD5=[399def65709c86706a7f0a292418f441]
+link FacadeLayer to F1--><path d="M289,509.56 C289,533.74 289,570.39 289,596.2 " fill="none" id="FacadeLayer-&gt;F1" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="289,601.21,293,592.21,289,596.21,285,592.21,289,601.21" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[6250e50079a8abb3015221588e1cf1cf]
+link F1 to F2--><path d="M372.18,627.5 C377.8,627.5 383.41,627.5 389.03,627.5 " fill="none" id="F1-&gt;F2" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="394.18,627.5,385.18,623.5,389.18,627.5,385.18,631.5,394.18,627.5" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[feb2e7bcdbea05082116d4a23c2e4dae]
+link F2 to F3--><path d="M547.52,627.5 C553.05,627.5 558.58,627.5 564.11,627.5 " fill="none" id="F2-&gt;F3" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="569.19,627.5,560.19,623.5,564.19,627.5,560.19,631.5,569.19,627.5" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[2fcc9323676e4971f245d60ad72f3dd0]
+link F3 to F4--><path d="M636.42,661.63 C636.19,674.69 635.92,689.77 635.68,703.32 " fill="none" id="F3-&gt;F4" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="635.59,708.63,639.7437,699.6999,635.6757,703.6307,631.7449,699.5628,635.59,708.63" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[6a151d7330ac34c01b14761d69364b79]
+reverse link F5 to F4--><path d="M548.71,743 C554.27,743 559.82,743 565.38,743 " fill="none" id="F5&lt;-F4" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="543.6,743,552.6,747,548.6,743,552.6,739,543.6,743" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[973b35911d7df623805a295dda6386df]
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 38
+skinparam defaultFontName "Liberation Sans"
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    FontColor #0F172A
+}
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #64748B
+    FontColor #0F172A
+}
+skinparam arrow {
+    Color #334155
+    FontColor #334155
+}
+skinparam note {
+    BackgroundColor #F1F5F9
+    BorderColor #64748B
+    FontColor #0F172A
+}
+
+package "1. Präsentationsschicht" as L1 {
+    rectangle "Web-UI\n(HTML5 / CSS3 / Vanilla JS,\nWCAG 2.1 AA)" as WebUI
+    rectangle "Externe REST-Clients\n(Skripte / Pipelines)" as RestClient
+}
+
+package "2. API-Schicht" as L2 {
+    rectangle "FastAPI-Router, Pydantic v2 und Middleware\n/api/v1/health | /scan | /anonymize | /files/anonymize\nException-Handler und 1-MB-Payload-Limit" as ApiLayer
+}
+
+package "3. Service- / Facade-Schicht" as L3 {
+    rectangle "PrivacyGuardFacade <<Facade>>\nKapselt den Workflow für API und optionales CLI" as FacadeLayer
+}
+
+package "4. Domain- / Core-Pipeline (Pipes-and-Filters)" as L4 {
+    rectangle "Filter 1: Validation\n50.000 Zeichen, UTF-8" as F1
+    rectangle "Filter 2: Detection\nRecognizerRegistry\n(E-Mail, IBAN, KK, IP)" as F2
+    rectangle "Filter 3: Filtering\nAllowlist und\nKonfidenzschwelle" as F3
+    rectangle "Filter 4: Resolution\nKonfliktauflösung\n(FA-17)" as F4
+    rectangle "Filter 5: Anonymizer\nStrategy Pattern und\nReverse-Index-Replacement" as F5
+}
+
+WebUI -down-> ApiLayer
+RestClient -down-> ApiLayer
+L1 -down-> L2 : HTTP / JSON (max. 1 MB → HTTP 413)
+ApiLayer -down-> FacadeLayer : Methodenaufruf (DI)
+FacadeLayer -down-> F1
+
+F1 -right-> F2
+F2 -right-> F3
+F3 -down-> F4
+F4 -left-> F5
+
+note right of F4
+  Zero-Retention (NFA-08):
+  Verarbeitung nur im RAM -
+  keine Datenbank, keine
+  temporären Dateien und
+  kein Rohdaten-Logging.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.0.3+1-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

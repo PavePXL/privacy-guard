@@ -1,46 +1,48 @@
-@startuml PrivacyGuard_Activity_ConflictResolution
+@startuml
 skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
 skinparam activity {
     BackgroundColor #F8FAFC
     BorderColor #334155
     ArrowColor #475569
     DiamondBackgroundColor #E2E8F0
     DiamondBorderColor #334155
+    FontColor #0F172A
 }
-
-title Aktivitaetsdiagramm: Konfliktaufloesung bei ueberlappenden PII-Treffern (FA-17)
 
 start
 
 :Rohe Fundstellen (raw_findings)\nvon RecognizerRegistry empfangen;
 
+:Allowlist-Einträge herausfiltern (FA-15);
+:Treffer unter min_confidence entfernen (FA-18);
+
 if (Liste leer?) then (ja)
-    :Leere Liste zurueckgeben;
+    :Leere Liste zurückgeben;
     stop
 else (nein)
 endif
 
-:Allowlist-Eintraege herausfiltern (FA-15);
-:Treffer unter min_confidence entfernen (FA-18);
+:Kandidaten sortieren nach:
+1. Länge (end - start) absteigend
+2. Konfidenz (confidence) absteigend
+3. Typ-Priorität (IBAN > CC > EMAIL > IP)
+4. Startposition (start) aufsteigend;
 
-:Treffer sortieren nach:
-1. start (aufsteigend)
-2. Laenge (end - start) (absteigend)
-3. confidence (absteigend)
-4. Typ-Prioritaet (IBAN > CC > EMAIL > IP);
+:accepted = [];
 
-:accepted = []\nlast_end = -1;
-
-while (Weitere Fundstelle candidate vorhanden?) is (ja)
-    if (candidate.start >= last_end?) then (ja - keine Ueberlappung)
-        :candidate zu accepted hinzufuegen;
-        :last_end = candidate.end;
-    else (nein - Ueberlappung erkannt)
-        :candidate verwerfen\n(vorheriger Treffer ist laenger\noder hat hoehere Prioritaet);
+while (Weiterer Kandidat vorhanden?) is (ja)
+    :Überlappung prüfen:\n∃ a ∈ accepted mit\ncandidate.start < a.end und\ncandidate.end > a.start;
+    if (Überlappung?) then (nein)
+        :candidate zu accepted hinzufügen\n(konfliktfrei);
+    else (ja)
+        :candidate verwerfen\n(akzeptierter Treffer ist länger\noder höher priorisiert);
     endif
 endwhile (nein)
 
-:Konfliktfreie Liste accepted\nan AnonymizerEngine uebergeben;
+:accepted aufsteigend nach start sortieren\n(Textreihenfolge für API und UI);
+
+:Konfliktfreie Liste accepted zurückgeben;
 
 stop
 @enduml

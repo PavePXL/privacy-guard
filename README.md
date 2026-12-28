@@ -32,14 +32,16 @@ PrivacyGuard ist ein leichtgewichtiger, zustandsloser (**Zero-Retention**) REST-
 
 ## Projektdokumentation (Docs-as-Code)
 
-* **Anforderungsanalyse & Use Cases:** [`docs/01_anforderungsanalyse.md`](docs/01_anforderungsanalyse.md)
-* **Lösungskonzept & Architektur:** [`docs/02_loesungskonzept.md`](docs/02_loesungskonzept.md)
-* **UML-Diagramme (PlantUML):**
-  * Use-Case-Diagramm: [`docs/uml/use_cases.puml`](docs/uml/use_cases.puml)
-  * Klassendiagramm (GoF-Rollen): [`docs/uml/class_diagram.puml`](docs/uml/class_diagram.puml)
-  * Sequenzdiagramm (`POST /api/v1/anonymize`): [`docs/uml/sequence_diagram.puml`](docs/uml/sequence_diagram.puml)
-  * Aktivitätsdiagramm (Konfliktauflösung): [`docs/uml/activity_conflict_resolution.puml`](docs/uml/activity_conflict_resolution.puml)
-* **Workspace- & KI-Leitplanken:** [`AGENTS.md`](AGENTS.md)
+* **Anforderungsanalyse und Use Cases:** [`docs/01_anforderungsanalyse.md`](docs/01_anforderungsanalyse.md)
+* **Lösungskonzept und Architektur:** [`docs/02_loesungskonzept.md`](docs/02_loesungskonzept.md)
+* **UI-Wireframe (SVG):** [`docs/assets/wireframe_ui.svg`](docs/assets/wireframe_ui.svg)
+* **UML- und Architekturdiagramme (PlantUML + SVG-Exporte):**
+  * Architekturübersicht (Schichten und Pipeline): [`docs/uml/architecture_overview.puml`](docs/uml/architecture_overview.puml) / [SVG](docs/uml/architecture_overview.svg)
+  * Use-Case-Diagramm: [`docs/uml/use_cases.puml`](docs/uml/use_cases.puml) / [SVG](docs/uml/use_cases.svg)
+  * Klassendiagramm (GoF-Rollen): [`docs/uml/class_diagram.puml`](docs/uml/class_diagram.puml) / [SVG](docs/uml/class_diagram.svg)
+  * Sequenzdiagramm (`POST /api/v1/anonymize`): [`docs/uml/sequence_diagram.puml`](docs/uml/sequence_diagram.puml) / [SVG](docs/uml/sequence_diagram.svg)
+  * Aktivitätsdiagramm (Konfliktauflösung): [`docs/uml/activity_conflict_resolution.puml`](docs/uml/activity_conflict_resolution.puml) / [SVG](docs/uml/activity_conflict_resolution.svg)
+* **Workspace- und KI-Leitplanken:** [`AGENTS.md`](AGENTS.md)
 
 ---
 

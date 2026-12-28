@@ -1,12 +1,24 @@
-@startuml PrivacyGuard_ClassDiagram
+@startuml
 skinparam classAttributeIconSize 0
 skinparam shadowing false
-skinparam linetype ortho
+skinparam linetype polyline
+skinparam nodesep 22
+skinparam ranksep 38
+skinparam padding 3
+skinparam defaultFontName "Liberation Sans"
 skinparam class {
     BackgroundColor #F8FAFC
     BorderColor #334155
     HeaderBackgroundColor #E2E8F0
     FontColor #0F172A
+    AttributeFontSize 10
+    FontSize 11
+}
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #64748B
+    FontColor #0F172A
+    FontSize 11
 }
 
 package "api" {
@@ -15,6 +27,19 @@ package "api" {
         +scan(payload: ScanRequest) : ScanResponse
         +anonymize(payload: AnonymizeRequest) : AnonymizeResponse
         +anonymize_file(file: UploadFile) : AnonymizeResponse
+    }
+}
+
+package "core.facade" {
+    class PrivacyGuardFacade <<Facade>> {
+        -validator: InputValidator
+        -registry: RecognizerRegistry
+        -resolver: ConflictResolver
+        -engine: AnonymizerEngine
+        -strategy_factory: StrategyFactory
+        -audit_builder: AuditBuilder
+        +scan(text: str, allowlist: list[str], min_conf: float) : ScanResult
+        +anonymize(text: str, default: str, by_type: dict, allowlist: list[str]) : AnonymizeResult
     }
 }
 
@@ -52,19 +77,6 @@ package "core.models" {
     }
 }
 
-package "core.facade" {
-    class PrivacyGuardFacade <<Facade>> {
-        -validator: InputValidator
-        -registry: RecognizerRegistry
-        -resolver: ConflictResolver
-        -engine: AnonymizerEngine
-        -strategy_factory: StrategyFactory
-        -audit_builder: AuditBuilder
-        +scan(text: str, allowlist: list[str], min_confidence: float) : ScanResult
-        +anonymize(text: str, default_strategy: str, strategies_by_type: dict[EntityType, str], allowlist: list[str], min_confidence: float) : AnonymizeResult
-    }
-}
-
 package "core.pipeline" {
     class InputValidator {
         -max_chars: int = 50000
@@ -75,12 +87,12 @@ package "core.pipeline" {
     class ConflictResolver {
         -type_priority: dict[EntityType, int]
         +filter_allowlist(findings: list[Finding], allowlist: list[str]) : list[Finding]
-        +filter_confidence(findings: list[Finding], min_confidence: float) : list[Finding]
+        +filter_confidence(findings: list[Finding], min_conf: float) : list[Finding]
         +resolve_overlaps(findings: list[Finding]) : list[Finding]
     }
 
     class AuditBuilder {
-        +build(findings: list[Finding], processing_time_ms: float) : AuditSummary
+        +build(findings: list[Finding], duration_ms: float) : AuditSummary
     }
 }
 
@@ -122,11 +134,11 @@ package "core.recognizers" {
 
 package "core.anonymizers" {
     class AnonymizerEngine <<Context>> {
-        +anonymize(text: str, findings: list[Finding], default_strategy: AnonymizationStrategy, strategies_by_type: dict[EntityType, AnonymizationStrategy]) : str
+        +anonymize(text: str, findings: list[Finding],\ndefault: AnonymizationStrategy, by_type: dict) : str
     }
 
     class StrategyFactory <<Factory>> {
-        +create(strategy_name: str, request_salt: bytes) : AnonymizationStrategy
+        +create(name: str, request_salt: bytes)\n: AnonymizationStrategy
     }
 
     abstract class AnonymizationStrategy <<Strategy>> {
@@ -152,21 +164,35 @@ package "core.anonymizers" {
     }
 }
 
-' Beziehungen
+' Layout-Steuerung für kompaktes 2D-Seitenverhältnis (Querformat A4)
+FastAPIRouter -[hidden]right- ScanResult
+ScanResult -[hidden]right- AnonymizeResult
+ScanResult -[hidden]down- Finding
+Finding -[hidden]down- EntityType
+AnonymizeResult -[hidden]down- AuditSummary
+
+' Hauptbeziehungen
 FastAPIRouter --> "1" PrivacyGuardFacade : uses
 
 PrivacyGuardFacade *-- "1" InputValidator
-PrivacyGuardFacade *-- "1" RecognizerRegistry
 PrivacyGuardFacade *-- "1" ConflictResolver
+PrivacyGuardFacade *-- "1" AuditBuilder
+PrivacyGuardFacade *-- "1" RecognizerRegistry
 PrivacyGuardFacade *-- "1" AnonymizerEngine
 PrivacyGuardFacade *-- "1" StrategyFactory
-PrivacyGuardFacade *-- "1" AuditBuilder
+
+InputValidator -[hidden]down- ConflictResolver
+ConflictResolver -[hidden]down- AuditBuilder
 
 RecognizerRegistry o-- "1..*" BaseRecognizer : manages
 BaseRecognizer <|-- EmailRecognizer
 BaseRecognizer <|-- IbanRecognizer
 BaseRecognizer <|-- CreditCardRecognizer
 BaseRecognizer <|-- IpAddressRecognizer
+EmailRecognizer -[hidden]right- IbanRecognizer
+CreditCardRecognizer -[hidden]right- IpAddressRecognizer
+EmailRecognizer -[hidden]down- CreditCardRecognizer
+IbanRecognizer -[hidden]down- IpAddressRecognizer
 
 AnonymizerEngine --> "1..*" AnonymizationStrategy : delegates to
 StrategyFactory ..> AnonymizationStrategy : creates
@@ -174,6 +200,10 @@ AnonymizationStrategy <|-- MaskStrategy
 AnonymizationStrategy <|-- ReplaceStrategy
 AnonymizationStrategy <|-- HashStrategy
 AnonymizationStrategy <|-- RedactStrategy
+MaskStrategy -[hidden]right- ReplaceStrategy
+HashStrategy -[hidden]right- RedactStrategy
+MaskStrategy -[hidden]down- HashStrategy
+ReplaceStrategy -[hidden]down- RedactStrategy
 
 Finding --> "1" EntityType
 ScanResult *-- "0..*" Finding
