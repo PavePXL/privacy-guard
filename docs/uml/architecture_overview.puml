@@ -1,0 +1,68 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 38
+skinparam defaultFontName "Liberation Sans"
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    FontColor #0F172A
+}
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #64748B
+    FontColor #0F172A
+}
+skinparam arrow {
+    Color #334155
+    FontColor #334155
+}
+skinparam note {
+    BackgroundColor #F1F5F9
+    BorderColor #64748B
+    FontColor #0F172A
+}
+
+package "1. Präsentationsschicht" as L1 {
+    rectangle "Web-UI\n(HTML5 / CSS3 / Vanilla JS,\nWCAG 2.1 AA)" as WebUI
+    rectangle "Externe REST-Clients\n(Skripte / Pipelines)" as RestClient
+}
+
+package "2. API-Schicht" as L2 {
+    rectangle "FastAPI-Router, Pydantic v2 und Middleware\n/api/v1/health | /scan | /anonymize | /files/anonymize\nException-Handler und 1-MB-Payload-Limit" as ApiLayer
+}
+
+package "3. Service- / Facade-Schicht" as L3 {
+    rectangle "PrivacyGuardFacade <<Facade>>\nKapselt den Workflow für API und optionales CLI" as FacadeLayer
+}
+
+package "4. Domain- / Core-Pipeline (Pipes-and-Filters)" as L4 {
+    rectangle "Filter 1: Validation\n50.000 Zeichen, UTF-8" as F1
+    rectangle "Filter 2: Detection\nRecognizerRegistry\n(E-Mail, IBAN, KK, IP)" as F2
+    rectangle "Filter 3: Filtering\nAllowlist und\nKonfidenzschwelle" as F3
+    rectangle "Filter 4: Resolution\nKonfliktauflösung\n(FA-17)" as F4
+    rectangle "Filter 5: Anonymizer\nStrategy Pattern und\nReverse-Index-Replacement" as F5
+}
+
+WebUI -down-> ApiLayer
+RestClient -down-> ApiLayer
+L1 -down-> L2 : HTTP / JSON (max. 1 MB → HTTP 413)
+ApiLayer -down-> FacadeLayer : Methodenaufruf (DI)
+FacadeLayer -down-> F1
+
+F1 -right-> F2
+F2 -right-> F3
+F3 -down-> F4
+F4 -left-> F5
+
+note right of F4
+  Zero-Retention (NFA-08):
+  Verarbeitung nur im RAM –
+  keine Datenbank, keine
+  temporären Dateien und
+  kein Rohdaten-Logging.
+end note
+
+@enduml

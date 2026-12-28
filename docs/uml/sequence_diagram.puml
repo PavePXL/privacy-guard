@@ -1,25 +1,28 @@
-@startuml PrivacyGuard_SequenceDiagram
+@startuml
+autonumber
 skinparam shadowing false
+skinparam defaultFontName "Liberation Sans"
 skinparam sequence {
     ArrowColor #334155
     ActorBorderColor #0F172A
     LifeLineBorderColor #64748B
     ParticipantBackgroundColor #F8FAFC
     ParticipantBorderColor #334155
+    FontColor #0F172A
 }
 
 actor "Endnutzer /\nAPI-Client" as Client
 participant "FastAPIRouter\n(/api/v1/anonymize)" as API
 participant "PrivacyGuardFacade\n<<Facade>>" as Facade
 participant "InputValidator" as Validator
+participant "StrategyFactory\n<<Factory>>" as Factory
 participant "RecognizerRegistry\n<<Registry>>" as Registry
 participant "ConflictResolver" as Resolver
-participant "StrategyFactory\n<<Factory>>" as Factory
 participant "AnonymizerEngine\n<<Context>>" as Engine
 participant "AnonymizationStrategy\n<<Strategy>>" as Strategy
 participant "AuditBuilder" as Audit
 
-Client -> API : POST /api/v1/anonymize\n(text, default_strategy, strategies_by_type, allowlist)
+Client -> API : POST /api/v1/anonymize\n(text, default_strategy,\nstrategies_by_type, allowlist)
 activate API
 
 API -> Facade : anonymize(request)
@@ -31,7 +34,7 @@ alt Text > 50.000 Zeichen
     Validator --> Facade : raise TextLimitExceededError
     Facade --> API : TextLimitExceededError
     API --> Client : HTTP 413 Payload Too Large\n{"error_code": "TEXT_LIMIT_EXCEEDED"}
-else Text gueltig
+else Text gültig
     Validator --> Facade : OK
     deactivate Validator
 
@@ -41,7 +44,7 @@ else Text gueltig
         Factory --> Facade : raise InvalidStrategyError
         Facade --> API : InvalidStrategyError
         API --> Client : HTTP 400 Bad Request\n{"error_code": "INVALID_STRATEGY"}
-    else Strategien gueltig
+    else Strategien gültig
         Factory --> Facade : default_strategy, strategies_by_type
         deactivate Factory
 
@@ -59,7 +62,7 @@ else Text gueltig
 
         Facade -> Engine : anonymize(text, clean_findings, strategies)
         activate Engine
-        loop fuer jedes Finding (absteigend nach start-Index)
+        loop für jedes Finding (absteigend nach start-Index)
             Engine -> Strategy : anonymize(finding.text, finding.entity_type)
             activate Strategy
             Strategy --> Engine : replacement: str

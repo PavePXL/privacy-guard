@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="689px" preserveAspectRatio="none" style="width:1466px;height:689px;" version="1.1" viewBox="0 0 1466 689" width="1466px" zoomAndPan="magnify"><defs/><g><!--MD5=[600f88ef969a56b61c6ea40a6d9b73d5]
+cluster PrivacyGuard (v1.0)--><rect fill="#FFFFFF" height="382" style="stroke: #000000; stroke-width: 1.5;" width="969" x="117" y="23.84"/><text fill="#000000" font-family="Liberation Sans" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="137" x="533" y="38.9718">PrivacyGuard (v1.0)</text><ellipse cx="619.1389" cy="355.0493" fill="#F8FAFC" rx="104.1389" ry="24.7093" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="118" x="560.1389" y="350.0153">UC-01: Text auf PII</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="150" x="544.1389" y="366.1139">analysieren (Live-Scan)</text><ellipse cx="619.1946" cy="242.6789" fill="#F8FAFC" rx="107.1946" ry="23.8389" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="167" x="535.6946" y="242.8128">UC-02: Erkannte PII-Daten</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="67" x="585.6946" y="258.9114">bereinigen</text><ellipse cx="263.7943" cy="87.8989" fill="#F8FAFC" rx="130.7943" ry="28.5589" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="216" x="155.7943" y="86.8338">UC-03: Text-/Log-Datei hochladen</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="176" x="175.7943" y="102.9325">und bereinigt herunterladen</text><ellipse cx="264.0066" cy="177.8413" fill="#F8FAFC" rx="120.5066" ry="26.5013" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="184" x="172.0066" y="175.8197">UC-04: Allowlist konfigurieren</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="156" x="186.0066" y="191.9183">und Trefferliste sortieren</text><ellipse cx="956.6456" cy="342.9691" fill="#F8FAFC" rx="113.6456" ry="25.1291" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="117" x="898.1456" y="336.7846">Eingabe validieren</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="176" x="868.6456" y="352.8832">(≤ 1 MB / ≤ 50.000 Zeichen)</text><ellipse cx="956.3366" cy="206.8599" fill="#F8FAFC" rx="81.3366" ry="25.5199" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="112" x="900.3366" y="203.7112">Konflikte auflösen</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="107" x="902.8366" y="219.8098">(Überlappungen)</text><ellipse cx="956.4298" cy="96.6538" fill="#F8FAFC" rx="59.9298" ry="24.3138" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="86" x="913.4298" y="95.2842">Audit-Statistik</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="59" x="926.9298" y="111.3828">erzeugen</text><ellipse cx="264.2184" cy="264.0251" fill="#F8FAFC" rx="73.7184" ry="24.6851" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="82" x="223.2184" y="258.9551">Strategie pro</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="105" x="211.7184" y="275.0537">Datentyp wählen</text><ellipse cx="263.8446" cy="354.7514" fill="#F8FAFC" rx="90.8446" ry="30.9114" style="stroke: #334155; stroke-width: 1.5;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="111" x="208.3446" y="345.715">Analyse-Ergebnis</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="152" x="187.8446" y="361.8136">exportieren (JSON/CSV)</text><text fill="#0F172A" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="52" x="237.8446" y="377.9122">[Should]</text><!--MD5=[fee662a292a0353a69bd162820bae93b]
+entity User--><ellipse cx="38" cy="388.84" fill="#FEFECE" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M38,408.84 C42,408.84 45,408.84 49,404.84 C57,404.84 65,412.84 65,420.84 L65,424.84 C65,428.84 61,432.84 57,432.84 L19,432.84 C15,432.84 11,428.84 11,424.84 L11,420.84 C11,412.84 19,404.84 27,404.84 C31,408.84 34,408.84 38,408.84 " fill="#FEFECE" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="64" x="6" y="447.4718">Endnutzer</text><text fill="#000000" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="56" x="6" y="463.5705">(Web-UI)</text><!--MD5=[af54e43610e1587d034b476605f21f7c]
+entity ApiClient--><ellipse cx="264" cy="509.84" fill="#FEFECE" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M264,529.84 C268,529.84 271,529.84 275,525.84 C283,525.84 291,533.84 291,541.84 L291,545.84 C291,549.84 287,553.84 283,553.84 L245,553.84 C241,553.84 237,549.84 237,545.84 L237,541.84 C237,533.84 245,525.84 253,525.84 C257,529.84 260,529.84 264,529.84 " fill="#FEFECE" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="53" x="233" y="568.4718">Externer</text><text fill="#000000" font-family="Liberation Sans" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="62" x="233" y="584.5705">API-Client</text><path d="M1133,307.84 L1133,338.84 L1070.45,342.84 L1133,346.84 L1133,377.6349 A0,0 0 0 0 1133,377.6349 L1454,377.6349 A0,0 0 0 0 1454,377.6349 L1454,317.84 L1444,307.84 L1133,307.84 A0,0 0 0 0 1133,307.84 " fill="#F1F5F9" style="stroke: #64748B; stroke-width: 1.0;"/><path d="M1444,307.84 L1444,317.84 L1454,317.84 L1444,307.84 " fill="#F1F5F9" style="stroke: #64748B; stroke-width: 1.0;"/><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="140" x="1139" y="325.0338">Fehlerfälle (Exceptions):</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="261" x="1139" y="339.9826">- HTTP 422: Leerer Text / ungültiges Schema</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="300" x="1139" y="354.9313">- HTTP 413: Payload &gt; 1 MB oder &gt; 50.000 Zeichen</text><text fill="#0F172A" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="268" x="1139" y="369.88">- HTTP 400: Ungültiges Dateiformat / Strategie</text><!--MD5=[f79a565702a02de5358fe89ce5060409]
+link User to UC01--><path d="M42.27,466.52 C48.12,510.64 64.32,573.91 109,604.84 C213.52,677.18 274.23,644.48 395,604.84 C503.04,569.38 576.12,442.28 604.63,384.18 " fill="none" id="User-&gt;UC01" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="606.92,379.45,599.3819,385.7885,604.7299,383.9448,606.5736,389.2928,606.92,379.45" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[598648dd4dec80b8bf6014201273eb43]
+link User to UC02--><path d="M70.04,421.39 C132.57,425.67 277.76,431.27 395,402.84 C436.36,392.81 450.31,391.24 482,362.84 C501.3,345.54 494.08,331.56 512,312.84 C529.02,295.07 551.33,279.49 571.1,267.57 " fill="none" id="User-&gt;UC02" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="575.54,264.93,565.7617,266.1065,571.2462,267.4919,569.8608,272.9765,575.54,264.93" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[46924317da5a7232ff7d37365fd5a4a4]
+link User to UC03--><path d="M44.95,371.07 C54.84,299.09 76.82,167.65 109,133.84 C120.59,121.66 135.26,112.66 150.92,106.03 " fill="none" id="User-&gt;UC03" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="155.81,104.04,145.9663,103.7207,151.1775,105.9215,148.9767,111.1327,155.81,104.04" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[80773f4fb33b3a8cf02c19bbe4801a19]
+link User to UC04--><path d="M43.6,371.17 C50.43,326.52 67.32,260.97 109,221.84 C122.43,209.23 139.23,200.2 156.75,193.74 " fill="none" id="User-&gt;UC04" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="161.71,191.98,151.8928,191.191,156.9929,193.6381,154.5458,198.7383,161.71,191.98" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[63e5b47bd5bb27996f32d06578e6cb5a]
+link ApiClient to UC01--><path d="M295.09,542.65 C338.96,545.35 421.77,545.12 482,512.84 C537.64,483.02 580.59,420.5 602.32,383.67 " fill="none" id="ApiClient-&gt;UC01" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="604.86,379.31,596.8724,385.0718,602.3424,383.6299,603.7843,389.0999,604.86,379.31" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[66f1bd6001f4d0f10f359cd784a678ed]
+link ApiClient to UC02--><path d="M295.02,538.53 C342.31,534.78 433.7,520.3 482,464.84 C527.22,412.91 473.63,370.02 512,312.84 C525.08,293.35 545.61,277.96 565.13,266.64 " fill="none" id="ApiClient-&gt;UC02" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="569.54,264.14,559.7381,265.1011,565.1909,266.6069,563.6851,272.0596,569.54,264.14" style="stroke: #475569; stroke-width: 1.0;"/><!--MD5=[4b4dc8e488ce08905781b61121571477]
+link UC01 to UC_Val--><path d="M722.47,357.34 C733.79,357.55 745.14,357.72 756,357.84 C781.33,358.12 787.7,359.17 813,357.84 C825.39,357.19 838.36,356.22 851.22,355.09 " fill="none" id="UC01-&gt;UC_Val" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="856.33,354.63,847.0024,351.4685,851.3509,355.0865,847.7328,359.4351,856.33,354.63" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="355.0338">«include»</text><!--MD5=[74ad5de07e979f4e424c0f1ac2765abd]
+link UC01 to UC_Conf--><path d="M702.44,340.13 C737.49,332.2 778.2,320.71 813,304.84 C853.88,286.19 895.66,255.86 923.32,233.88 " fill="none" id="UC01-&gt;UC_Conf" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="927.29,230.69,917.7668,233.2015,923.3898,233.8187,922.7727,239.4418,927.29,230.69" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="302.0338">«include»</text><!--MD5=[2bd7f120619173ce96be221efa1bd1f8]
+link UC01 to UC_Audit--><path d="M660.35,332.28 C681.19,319.57 706.31,302.51 726,283.84 C742.13,268.55 740.98,260.22 756,243.84 C778.98,218.79 788.11,215.99 813,192.84 C826.58,180.21 828.27,175.1 843,163.84 C865.25,146.82 892.15,130.66 914.07,118.48 " fill="none" id="UC01-&gt;UC_Audit" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="918.66,115.94,908.8479,116.7896,914.2832,118.3573,912.7155,123.7926,918.66,115.94" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="190.0338">«include»</text><!--MD5=[9d8361c72ab823821ae58bf34146d7cb]
+link UC02 to UC_Val--><path d="M707.42,256.58 C740.84,262.85 779.06,271.27 813,281.84 C844.09,291.52 877.62,305.68 904.35,317.92 " fill="none" id="UC02-&gt;UC_Val" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="908.92,320.02,902.429,312.6128,904.3815,317.922,899.0722,319.8744,908.92,320.02" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="265.0338">«include»</text><!--MD5=[f2fea83bada8181b581d4eb7073b80af]
+link UC02 to UC_Conf--><path d="M651.92,219.81 C678.36,202.24 717.67,179.48 756,169.84 C805.24,157.46 862.28,170.75 902.72,184.73 " fill="none" id="UC02-&gt;UC_Conf" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="907.57,186.44,900.4176,179.6693,902.8558,184.7737,897.7514,187.2119,907.57,186.44" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="163.0338">«include»</text><!--MD5=[499aa943bf871dcf8d1f95f0cbdce2c8]
+link UC02 to UC_Audit--><path d="M644.99,219.16 C670.8,196.01 713.23,161.47 756,141.84 C799.54,121.85 852.61,110.43 893.07,104.1 " fill="none" id="UC02-&gt;UC_Audit" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="898.44,103.28,888.9381,100.6888,893.4976,104.0371,890.1494,108.5966,898.44,103.28" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="757" y="120.0338">«include»</text><!--MD5=[3bafa740e8a8cfcc82384573e8e314db]
+link UC03 to UC01--><path d="M347.45,109.89 C363.95,116.22 380.62,124.13 395,133.84 C411.7,145.12 411.39,152.98 425,167.84 C449.84,194.97 460.46,198.03 482,227.84 C498.54,250.72 493.04,262.92 512,283.84 C528.52,302.07 550.67,317.85 570.44,329.87 " fill="none" id="UC03-&gt;UC01" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="574.89,332.54,569.2305,324.4796,570.6025,329.9675,565.1146,331.3395,574.89,332.54" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="426" y="165.0338">«include»</text><!--MD5=[93db8c06c8e87592e267c63e36597258]
+link UC03 to UC02--><path d="M366.32,105.68 C403.76,114.39 445.85,126.78 482,143.84 C521.86,162.65 561.99,193.69 588.22,216 " fill="none" id="UC03-&gt;UC02" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="592.31,219.51,588.0799,210.6159,588.5137,216.256,582.8735,216.6899,592.31,219.51" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="426" y="121.0338">«include»</text><!--MD5=[d1f5ad6456ae99dfde55e4a3d255756c]
+link UC_PerType to UC02--><path d="M336.43,259.59 C386.3,256.62 453.76,252.61 510.15,249.26 " fill="none" id="UC_PerType-&gt;UC02" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="515.22,248.95,505.9966,245.4962,510.229,249.2495,506.4757,253.4818,515.22,248.95" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="427" y="249.0338">«extend»</text><!--MD5=[1e9ced85e4c2ad479eac78853b611141]
+link UC_Export to UC01--><path d="M355.45,354.84 C402.55,354.84 460.48,354.84 509.93,354.84 " fill="none" id="UC_Export-&gt;UC01" style="stroke: #475569; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#475569" points="514.99,354.84,505.99,350.84,509.99,354.84,505.99,358.84,514.99,354.84" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#000000" font-family="Liberation Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="427" y="352.0338">«extend»</text><!--MD5=[1ce5cef773506da191b5ab72ff810a26]
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultFontName "Liberation Sans"
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    ArrowColor #475569
+    FontColor #0F172A
+}
+skinparam note {
+    BackgroundColor #F1F5F9
+    BorderColor #64748B
+    FontColor #0F172A
+}
+
+actor "Endnutzer\n(Web-UI)" as User
+actor "Externer\nAPI-Client" as ApiClient
+
+rectangle "PrivacyGuard (v1.0)" {
+    usecase "UC-01: Text auf PII\nanalysieren (Live-Scan)" as UC01
+    usecase "UC-02: Erkannte PII-Daten\nbereinigen" as UC02
+    usecase "UC-03: Text-/Log-Datei hochladen\nund bereinigt herunterladen" as UC03
+    usecase "UC-04: Allowlist konfigurieren\nund Trefferliste sortieren" as UC04
+
+    usecase "Eingabe validieren\n(≤ 1 MB / ≤ 50.000 Zeichen)" as UC_Val
+    usecase "Konflikte auflösen\n(Überlappungen)" as UC_Conf
+    usecase "Audit-Statistik\nerzeugen" as UC_Audit
+    usecase "Strategie pro\nDatentyp wählen" as UC_PerType
+    usecase "Analyse-Ergebnis\nexportieren (JSON/CSV)\n[Should]" as UC_Export
+}
+
+User - -> UC01
+User - -> UC02
+User - -> UC03
+User - -> UC04
+
+ApiClient - -> UC01
+ApiClient - -> UC02
+
+UC01 ..> UC_Val : <<include>>
+UC01 ..> UC_Conf : <<include>>
+UC01 ..> UC_Audit : <<include>>
+
+UC02 ..> UC_Val : <<include>>
+UC02 ..> UC_Conf : <<include>>
+UC02 ..> UC_Audit : <<include>>
+
+UC03 ..> UC01 : <<include>>
+UC03 ..> UC02 : <<include>>
+
+UC_PerType ..> UC02 : <<extend>>
+UC_Export ..> UC01 : <<extend>>
+
+note right of UC_Val
+  Fehlerfälle (Exceptions):
+  - HTTP 422: Leerer Text / ungültiges Schema
+  - HTTP 413: Payload > 1 MB oder > 50.000 Zeichen
+  - HTTP 400: Ungültiges Dateiformat / Strategie
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 10:22:07 UTC 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.0.3+1-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Schematisches Wireframe der PrivacyGuard Web-Oberfläche</title>
+  <desc id="wf-desc">Zweispaltiges Layout mit linker sortierbarer Trefferliste und Audit-Summary sowie zentralem Textfeld, Datei-Upload, Allowlist, Strategie-Auswahl pro Datentyp, Aktions-Buttons und Barrierefreiheits-Statuszeile.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .surface { fill: #f8fafc; }
+      .surface-alt { fill: #f1f5f9; }
+      .border { stroke: #94a3b8; stroke-width: 1.25; fill: none; }
+      .border-strong { stroke: #334155; stroke-width: 1.5; fill: none; }
+      .border-light { stroke: #cbd5e1; stroke-width: 1; fill: none; }
+      .text-main { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; fill: #0f172a; }
+      .text-muted { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; fill: #475569; }
+      .text-mono { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; fill: #0f172a; }
+      .badge-email { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1; }
+      .badge-email-txt { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #1e3a8a; }
+      .badge-iban { fill: #fef3c7; stroke: #b45309; stroke-width: 1; }
+      .badge-iban-txt { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #78350f; }
+      .badge-ip { fill: #dcfce7; stroke: #15803d; stroke-width: 1; }
+      .badge-ip-txt { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #14532d; }
+      .btn-secondary { fill: #f8fafc; stroke: #475569; stroke-width: 1.25; }
+      .btn-primary { fill: #0369a1; stroke: #075985; stroke-width: 1.25; }
+      .btn-outline { fill: #ffffff; stroke: #64748b; stroke-width: 1.15; }
+    </style>
+  </defs>
+
+  <!-- Outer Browser Frame -->
+  <rect x="12" y="12" width="936" height="576" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Browser Top Bar -->
+  <path d="M12 20 Q12 12 20 12 L940 12 Q948 12 948 20 L948 44 L12 44 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="32" cy="28" r="5" fill="#94a3b8"/>
+  <circle cx="48" cy="28" r="5" fill="#94a3b8"/>
+  <circle cx="64" cy="28" r="5" fill="#94a3b8"/>
+  <rect x="88" y="19" width="460" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="98" y="31.5" class="text-mono" font-size="10.5">http://localhost:8000</text>
+  <text x="932" y="31.5" class="text-muted" font-size="10.5" text-anchor="end">PrivacyGuard – PII-Erkennung und Anonymisierung</text>
+
+  <!-- App Header (<header>) -->
+  <rect x="13" y="45" width="934" height="58" fill="#f8fafc"/>
+  <line x1="12" y1="103" x2="948" y2="103" stroke="#cbd5e1" stroke-width="1.25"/>
+  <rect x="30" y="59" width="30" height="30" rx="5" fill="#0f172a"/>
+  <path d="M45 65 L54 68.5 L54 75.5 C54 80.5 49.8 83.8 45 85.5 C40.2 83.8 36 80.5 36 75.5 L36 68.5 Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M41.5 75 L44 77.5 L49 72.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="74" class="text-main" font-size="17" font-weight="700">PrivacyGuard</text>
+  <text x="72" y="90" class="text-muted" font-size="11">PII-Erkennung und Anonymisierung</text>
+  <rect x="668" y="61" width="260" height="26" rx="13" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+  <text x="798" y="77.5" class="text-main" font-size="10.5" font-weight="700" text-anchor="middle">Zero-Retention · Verarbeitung nur im RAM</text>
+
+  <!-- Left Column: Trefferliste (x=30..308, width=278) -->
+  <rect x="30" y="121" width="278" height="402" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.25"/>
+  <text x="46" y="145" class="text-main" font-size="13" font-weight="700">Erkannte Treffer</text>
+  <text x="292" y="145" class="text-muted" font-size="9.5" text-anchor="end">aside / section</text>
+
+  <!-- Audit Summary Box -->
+  <rect x="44" y="157" width="250" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <text x="56" y="177" class="text-main" font-size="11.5" font-weight="700">3 Treffer · 2,4 ms</text>
+  <text x="56" y="194" class="text-muted" font-size="10">1× E-Mail · 1× IBAN · 1× IP</text>
+
+  <!-- Sortier-Dropdown -->
+  <text x="44" y="224" class="text-main" font-size="10.5" font-weight="700">Sortierung</text>
+  <rect x="44" y="230" width="250" height="28" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.15"/>
+  <text x="54" y="248" class="text-main" font-size="11">Sortierung: Textreihenfolge</text>
+  <text x="282" y="248" class="text-main" font-size="11" text-anchor="end">▾</text>
+  <text x="44" y="271" class="text-muted" font-size="9.2">Typ / Häufigkeit / Textreihenfolge</text>
+
+  <!-- Match Card 1: E-MAIL -->
+  <rect x="44" y="284" width="250" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="44" y="284" width="4" height="62" rx="2" fill="#1d4ed8"/>
+  <rect x="56" y="294" width="54" height="17" rx="3" class="badge-email"/>
+  <text x="83" y="306" class="badge-email-txt" text-anchor="middle">[E-MAIL]</text>
+  <text x="56" y="325" class="text-mono" font-size="11">max@example.de</text>
+  <text x="56" y="339" class="text-muted" font-size="9.5">Pos. 9–23 · Konfidenz 95 %</text>
+
+  <!-- Match Card 2: IBAN -->
+  <rect x="44" y="356" width="250" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="44" y="356" width="4" height="62" rx="2" fill="#b45309"/>
+  <rect x="56" y="366" width="44" height="17" rx="3" class="badge-iban"/>
+  <text x="78" y="378" class="badge-iban-txt" text-anchor="middle">[IBAN]</text>
+  <text x="56" y="397" class="text-mono" font-size="10.5">DE89370400440532013000</text>
+  <text x="56" y="411" class="text-muted" font-size="9.5">Pos. 31–53 · Konfidenz 100 %</text>
+
+  <!-- Match Card 3: IP -->
+  <rect x="44" y="428" width="250" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="44" y="428" width="4" height="62" rx="2" fill="#15803d"/>
+  <rect x="56" y="438" width="32" height="17" rx="3" class="badge-ip"/>
+  <text x="72" y="450" class="badge-ip-txt" text-anchor="middle">[IP]</text>
+  <text x="56" y="469" class="text-mono" font-size="11">192.168.10.42</text>
+  <text x="56" y="483" class="text-muted" font-size="9.5">Pos. 59–72 · Konfidenz 90 %</text>
+
+  <text x="169" y="511" class="text-muted" font-size="9.2" text-anchor="middle">Markierung über Farbe und Text-Badge (WCAG 1.4.1)</text>
+
+  <!-- Right / Central Column: Eingabe, Konfiguration & Aktionen (x=326..930, width=604) -->
+  <rect x="326" y="121" width="604" height="402" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.25"/>
+
+  <!-- Top Input Header Bar -->
+  <text x="344" y="146" class="text-main" font-size="11.5" font-weight="700">Eingabe- und Ausgabetext</text>
+  <text x="646" y="146" class="text-muted" font-size="9.8" text-anchor="end">118 / 50.000 Zeichen</text>
+  <rect x="660" y="128" width="252" height="28" rx="4" class="btn-secondary"/>
+  <text x="786" y="146" class="text-main" font-size="11" font-weight="700" text-anchor="middle">↑  Datei hochladen (.txt / .log)</text>
+
+  <!-- Central Text Field / Highlighted Preview Box -->
+  <rect x="344" y="164" width="568" height="148" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.35"/>
+  <!-- Small mode tab strip inside preview box -->
+  <rect x="345" y="165" width="566" height="24" rx="3" fill="#f1f5f9"/>
+  <line x1="344" y1="189" x2="912" y2="189" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="356" y="180.5" class="text-main" font-size="9.8" font-weight="700">Vorschau (Live-Scan)</text>
+  <text x="500" y="180.5" class="text-muted" font-size="9.8">Eingabe bearbeiten</text>
+  <text x="900" y="180.5" class="text-muted" font-size="9.5" text-anchor="end">UTF-8</text>
+
+  <!-- Line 1 with highlighted PII badges -->
+  <text x="358" y="220" class="text-mono" font-size="11.2">Kontakt:</text>
+  <!-- Highlight: EMAIL -->
+  <rect x="418" y="205" width="166" height="22" rx="3" class="badge-email"/>
+  <text x="424" y="219.5" class="badge-email-txt">[E-MAIL]</text>
+  <text x="475" y="219.5" class="text-mono" font-size="10.8">max@example.de</text>
+  <text x="588" y="220" class="text-mono" font-size="11.2">, IBAN:</text>
+  <!-- Highlight: IBAN -->
+  <rect x="644" y="205" width="218" height="22" rx="3" class="badge-iban"/>
+  <text x="650" y="219.5" class="badge-iban-txt">[IBAN]</text>
+  <text x="692" y="219.5" class="text-mono" font-size="10.6">DE89370400440532013000</text>
+  <text x="866" y="220" class="text-mono" font-size="11.2">,</text>
+
+  <!-- Line 2 with highlighted IP badge -->
+  <text x="358" y="250" class="text-mono" font-size="11.2">IP:</text>
+  <rect x="385" y="235" width="136" height="22" rx="3" class="badge-ip"/>
+  <text x="392" y="249.5" class="badge-ip-txt">[IP]</text>
+  <text x="420" y="249.5" class="text-mono" font-size="10.8">192.168.10.42</text>
+
+  <!-- Line 3: Allowlisted value (plain, not highlighted) -->
+  <text x="358" y="280" class="text-mono" font-size="11.2">Support-Kontakt (Allowlist):</text>
+  <text x="558" y="280" class="text-mono" font-size="11.2" fill="#475569">support@firma.de</text>
+  <rect x="688" y="266" width="130" height="19" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="753" y="279" class="text-muted" font-size="9.5" text-anchor="middle">ignoriert (Allowlist)</text>
+
+  <!-- Allowlist Input Row -->
+  <text x="344" y="335" class="text-main" font-size="11" font-weight="700">Allowlist (kommagetrennt):</text>
+  <rect x="526" y="319" width="386" height="28" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.15"/>
+  <text x="538" y="337" class="text-mono" font-size="11">support@firma.de</text>
+
+  <!-- Strategy Configuration Box (FA-12) -->
+  <rect x="344" y="361" width="568" height="90" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.15"/>
+  <text x="358" y="382" class="text-main" font-size="11" font-weight="700">Bereinigungsstrategien (FA-12)</text>
+
+  <!-- Global Default Strategy -->
+  <text x="738" y="382" class="text-muted" font-size="10.2" text-anchor="end">Standardstrategie:</text>
+  <rect x="748" y="367" width="150" height="24" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="758" y="383" class="text-main" font-size="10.5">Masking (***)</text>
+  <text x="888" y="383" class="text-main" font-size="10.5" text-anchor="end">▾</text>
+
+  <!-- Per-Type Dropdowns -->
+  <text x="358" y="413" class="text-muted" font-size="10">E-Mail</text>
+  <rect x="358" y="418" width="128" height="25" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="368" y="434" class="text-main" font-size="10.5">Hashing</text>
+  <text x="476" y="434" class="text-main" font-size="10.5" text-anchor="end">▾</text>
+
+  <text x="496" y="413" class="text-muted" font-size="10">IBAN</text>
+  <rect x="496" y="418" width="128" height="25" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="506" y="434" class="text-main" font-size="10.5">Replace</text>
+  <text x="614" y="434" class="text-main" font-size="10.5" text-anchor="end">▾</text>
+
+  <text x="634" y="413" class="text-muted" font-size="10">Kreditkarte (KK)</text>
+  <rect x="634" y="418" width="128" height="25" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="644" y="434" class="text-main" font-size="10.5">Standard</text>
+  <text x="752" y="434" class="text-main" font-size="10.5" text-anchor="end">▾</text>
+
+  <text x="772" y="413" class="text-muted" font-size="10">IP-Adresse</text>
+  <rect x="772" y="418" width="126" height="25" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="782" y="434" class="text-main" font-size="10.5">Standard</text>
+  <text x="888" y="434" class="text-main" font-size="10.5" text-anchor="end">▾</text>
+
+  <!-- Action Button Row -->
+  <rect x="344" y="468" width="144" height="36" rx="4" class="btn-secondary"/>
+  <text x="416" y="490" class="text-main" font-size="11.5" font-weight="700" text-anchor="middle">1. Text scannen</text>
+
+  <rect x="498" y="468" width="144" height="36" rx="4" class="btn-primary"/>
+  <text x="570" y="490" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">2. Bereinigen</text>
+
+  <rect x="652" y="468" width="110" height="36" rx="4" class="btn-outline"/>
+  <text x="707" y="490" class="text-main" font-size="11" text-anchor="middle">Kopieren</text>
+
+  <rect x="772" y="468" width="140" height="36" rx="4" class="btn-outline"/>
+  <text x="842" y="490" class="text-main" font-size="11" text-anchor="middle">↓ Download (.txt)</text>
+
+  <!-- Bottom Status Bar (aria-live="polite") -->
+  <rect x="30" y="537" width="900" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.15"/>
+  <rect x="42" y="546" width="108" height="18" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="0.9"/>
+  <text x="96" y="558.5" class="text-mono" font-size="9.2" font-weight="700" text-anchor="middle">aria-live="polite"</text>
+  <text x="162" y="559" class="text-main" font-size="10.8">Status: Scan abgeschlossen – 3 Treffer gefunden (1× E-Mail, 1× IBAN, 1× IP).</text>
+</svg>

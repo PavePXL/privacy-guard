@@ -1,12 +1,18 @@
-@startuml PrivacyGuard_UseCases
+@startuml
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 skinparam actorStyle awesome
+skinparam defaultFontName "Liberation Sans"
 skinparam usecase {
     BackgroundColor #F8FAFC
     BorderColor #334155
     ArrowColor #475569
+    FontColor #0F172A
+}
+skinparam note {
+    BackgroundColor #F1F5F9
+    BorderColor #64748B
     FontColor #0F172A
 }
 
@@ -16,13 +22,13 @@ actor "Externer\nAPI-Client" as ApiClient
 rectangle "PrivacyGuard (v1.0)" {
     usecase "UC-01: Text auf PII\nanalysieren (Live-Scan)" as UC01
     usecase "UC-02: Erkannte PII-Daten\nbereinigen" as UC02
-    usecase "UC-03: Text-/Log-Datei hochladen\n& bereinigt herunterladen" as UC03
-    usecase "UC-04: Allowlist konfigurieren\n& Trefferliste sortieren" as UC04
+    usecase "UC-03: Text-/Log-Datei hochladen\nund bereinigt herunterladen" as UC03
+    usecase "UC-04: Allowlist konfigurieren\nund Trefferliste sortieren" as UC04
 
-    usecase "Eingabe validieren\n(<= 1 MB / <= 50.000 Zeichen)" as UC_Val
-    usecase "Konflikte aufloesen\n(Ueberlappungen)" as UC_Conf
+    usecase "Eingabe validieren\n(≤ 1 MB / ≤ 50.000 Zeichen)" as UC_Val
+    usecase "Konflikte auflösen\n(Überlappungen)" as UC_Conf
     usecase "Audit-Statistik\nerzeugen" as UC_Audit
-    usecase "Strategie pro\nDatentyp waehlen" as UC_PerType
+    usecase "Strategie pro\nDatentyp wählen" as UC_PerType
     usecase "Analyse-Ergebnis\nexportieren (JSON/CSV)\n[Should]" as UC_Export
 }
 
@@ -52,10 +58,10 @@ UC_PerType ..> UC02 : <<extend>>
 UC_Export ..> UC01 : <<extend>>
 
 note right of UC_Val
-  Fehlerfaelle (Exceptions):
-  - HTTP 422: Leerer Text / ungueltiges Schema
+  Fehlerfälle (Exceptions):
+  - HTTP 422: Leerer Text / ungültiges Schema
   - HTTP 413: Payload > 1 MB oder > 50.000 Zeichen
-  - HTTP 400: Ungueltiges Dateiformat / Strategie
+  - HTTP 400: Ungültiges Dateiformat / Strategie
 end note
 
 @enduml
