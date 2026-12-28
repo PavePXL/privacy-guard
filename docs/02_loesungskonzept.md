@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Projektname** | PrivacyGuard – Modularer PII-Detection & Anonymization Service |
 | **Modul** | Software Engineering I (SWE 1.1, WS 2026) |
-| **Team** | Johann, Adam, Genie |
+| **Team** | Johannes, Adam, Gina |
 | **Version** | 1.0 |
 | **Datum** | 28.12.2026 |
 | **Referenz** | `docs/01_anforderungsanalyse.md` (Version 1.0) |
