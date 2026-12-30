@@ -1,8 +1,8 @@
 # PrivacyGuard
 
-**Modularer PII-Detection & Anonymization Service** (Semesterprojekt Software Engineering I – SWE 1.1, WS 2026)
+**Modularer PII-Detection & Anonymization Service** (Semesterprojekt Software Engineering I - SWE 1.1, WS 2026)
 
-PrivacyGuard ist ein leichtgewichtiger, zustandsloser (**Zero-Retention**) REST- und Web-Dienst zur deterministischen Erkennung und flexiblen Bereinigung personenbezogener Daten (**PII**) in unstrukturierten Text- und Logdaten – ohne schwergewichtige ML-Abhängigkeiten und ohne Datenspeicherung.
+PrivacyGuard ist ein leichtgewichtiger, zustandsloser (**Zero-Retention**) REST- und Web-Dienst zur deterministischen Erkennung und flexiblen Bereinigung personenbezogener Daten (**PII**) in unstrukturierten Text- und Logdaten - ohne schwergewichtige ML-Abhängigkeiten und ohne Datenspeicherung.
 
 ---
 
