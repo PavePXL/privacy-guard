@@ -35,12 +35,7 @@ Zielgruppe dieses Dokuments:
 In Software-Pipelines, Support-Tickets, Server-Logs und bei der Nutzung externer KI-/LLM-Dienste fallen täglich größere Mengen unstrukturierter Textdaten an. Diese enthalten häufig sensible personenbezogene Daten (PII – Personally Identifiable Information) wie E-Mail-Adressen, IBANs, Kreditkartennummern oder IP-Adressen. Werden solche Texte ungeprüft weitergegeben oder gespeichert, entstehen Datenschutz- und Compliance-Risiken, darunter Verstöße gegen die Datenschutz-Grundverordnung (DSGVO) [4]. Manuelles Schwärzen ist fehleranfällig und skaliert nicht.
 
 ### 2.2 Produktvision
-* **Für** Entwickler, Administratoren sowie Datenschutz- und Compliance-Verantwortliche,
-* **die** unstrukturierte Texte oder Log-Dateien vor der Weiterverarbeitung zuverlässig von personenbezogenen Daten bereinigen müssen,
-* **ist** PrivacyGuard ein leichtgewichtiger, zustandsloser Web- und REST-Dienst zur Erkennung und Anonymisierung von PII,
-* **der** sensible Daten deterministisch erkennt, transparent visualisiert und über flexibel wählbare Strategien pro Datentyp bereinigt (bei strikter Zero-Retention ohne Datenspeicherung).
-* **Im Gegensatz zu** umfassenderen Enterprise-Frameworks wie *Microsoft Presidio* [5], die ML-/NLP-Modelle und einen entsprechenden Ressourcen-Overhead mitbringen,
-* **bietet unser Produkt** eine deterministische und nachvollziehbare Regel- und Prüfziffern-Engine ohne ML-Abhängigkeiten, kombiniert mit einer barrierefreien Web-Oberfläche für den direkten Einsatz.
+Für Entwickler, Administratoren sowie Datenschutz- und Compliance-Verantwortliche, die unstrukturierte Texte oder Log-Dateien vor der Weiterverarbeitung zuverlässig von personenbezogenen Daten bereinigen müssen, ist PrivacyGuard ein leichtgewichtiger, zustandsloser Web- und REST-Dienst zur Erkennung und Anonymisierung von PII, der sensible Daten deterministisch erkennt, transparent visualisiert und über flexibel wählbare Strategien pro Datentyp bereinigt (bei strikter Zero-Retention ohne Datenspeicherung). Im Gegensatz zu umfassenderen Enterprise-Frameworks wie *Microsoft Presidio* [5], die ML-/NLP-Modelle und einen entsprechenden Ressourcen-Overhead mitbringen, bietet unser Produkt eine deterministische und nachvollziehbare Regel- und Prüfziffern-Engine ohne ML-Abhängigkeiten, kombiniert mit einer barrierefreien Web-Oberfläche für den direkten Einsatz.
 
 ### 2.3 Stakeholder-Analyse
 
