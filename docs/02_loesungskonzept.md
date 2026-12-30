@@ -1,8 +1,8 @@
-# Lösungskonzept und Softwarearchitektur – PrivacyGuard
+# Lösungskonzept und Softwarearchitektur: PrivacyGuard
 
 | Metadaten | Details |
 | :--- | :--- |
-| **Projektname** | PrivacyGuard – Modularer PII-Detection und Anonymization Service |
+| **Projektname** | PrivacyGuard: Modularer PII-Detection- und Anonymization-Service |
 | **Modul** | Software Engineering I (SWE 1.1, WS 2026) |
 | **Team** | Johannes, Adam, Gina |
 | **Version** | 1.0 |
@@ -49,7 +49,7 @@ Abbildung 1 zeigt das Zusammenspiel der vier Schichten und der fünf Pipeline-Fi
 
 ---
 
-## 3. Komponentenentwurf und Design Patterns (GoF)
+## 3. Komponentenentwurf und Entwurfsmuster (Design Patterns)
 
 Die zugehörigen UML-Modelle sind als eigene Übersichtsgrafiken eingebunden: Abbildung 2 zeigt das Klassendiagramm mit GoF-Rollennamen [1], Abbildung 3 den zeitlichen Ablauf eines Bereinigungs-Requests über `POST /api/v1/anonymize`.
 
@@ -269,14 +269,14 @@ Wir setzen ein hybrides Vorgehensmodell ein:
 
 ---
 
-## 8. Kosten-, Auslieferungs- und End-of-Life-Planung (EoL)
+## 8. Kosten-, Auslieferungs- und Stilllegungsplanung (End-of-Life)
 
 ### 8.1 Kostenkalkulation (Entwicklung und Betrieb)
 * **Direkte Projektkosten (Semesterprojekt):** 0 € durch ausschließliche Nutzung von Open-Source-Software (Python, FastAPI, Docker, GitHub Free).
 * **Personenaufwand (Kalkulationsbasis):** 3 Teammitglieder × ca. 4–5 h/Woche über ca. 6 aktive Projektwochen ≈ 75–90 Personenstunden gesamt (verteilt auf ca. 25 % Spezifikation/Doku/UML, 50 % Implementierung Backend und UI, 25 % Testing/CI/Docker). Bei einem fiktiven internen Stundensatz von 60 €/h entspräche dies kalkulatorischen Entwicklungskosten von ca. 4.500–5.400 €.
 * **Hypothetische Betriebskosten (Produktivbetrieb):** Durch das zustandslose Design ohne Datenbank und ohne GPU-/ML-Bedarf genügt eine kleine Container-Instanz (0,5 vCPU, 512 MB RAM, z. B. Cloud Run / Hetzner / Azure Container Apps) für ca. 5–10 € / Monat.
 
-### 8.2 Auslieferungskonzept (Deployment)
+### 8.2 Auslieferungskonzept
 * Die Auslieferung erfolgt als kompaktes Docker-Image (`Dockerfile` und `docker-compose.yml`).
 * Start auf jedem Zielsystem mit Docker über einen einzelnen Befehl:
 
@@ -286,7 +286,7 @@ docker compose up --build
 
 * Anschließend ist das Web-UI unter `http://localhost:8000` und die interaktive OpenAPI-Dokumentation unter `http://localhost:8000/docs` erreichbar.
 
-### 8.3 End-of-Life-Planung (EoL)
+### 8.3 Stilllegungsplanung (End-of-Life)
 Auch für einen leichtgewichtigen Dienst wird ein geordneter Lebenszyklus bis zur Stilllegung definiert:
 
 1. **API-Versionierung und Deprecation:** Alle Endpunkte liegen unter `/api/v1/`. Bei einer Ablösung werden mindestens 90 Tage vor Abschaltung HTTP-`Deprecation`- und `Sunset`-Header [7] ausgespielt und Nutzer im Web-UI per Banner informiert.
@@ -295,7 +295,7 @@ Auch für einen leichtgewichtigen Dienst wird ein geordneter Lebenszyklus bis zu
 
 ---
 
-## 9. Traceability-Matrix (Rückverfolgbarkeit)
+## 9. Rückverfolgbarkeitsmatrix (Traceability-Matrix)
 
 Die folgende Matrix verknüpft sämtliche Anforderungen aus dem Dokument „Anforderungsanalyse und Vision-Dokument“ durchgängig mit den zugehörigen Use Cases, Architekturkomponenten und geplanten Testnachweisen.
 
