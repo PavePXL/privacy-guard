@@ -171,9 +171,9 @@ Folgende Funktionen sind für Version 1.0 bewusst ausgeschlossen, um einen stabi
 
 ---
 
-## 8. Use Cases (Anwendungsfälle)
+## 8. Anwendungsfälle (Use Cases)
 
-Abbildung 2 zeigt das zugehörige UML-Use-Case-Diagramm in der Notation nach OMG UML 2.5.1 [6]. Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind nachfolgend tabellarisch spezifiziert.
+Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind nachfolgend tabellarisch spezifiziert.
 
 
 ### UC-01: Text auf PII analysieren (Live-Scan)
