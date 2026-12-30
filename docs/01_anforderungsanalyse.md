@@ -175,7 +175,6 @@ Folgende Funktionen sind für Version 1.0 bewusst ausgeschlossen, um einen stabi
 
 Abbildung 2 zeigt das zugehörige UML-Use-Case-Diagramm in der Notation nach OMG UML 2.5.1 [6]. Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind nachfolgend tabellarisch spezifiziert.
 
-![UML-Use-Case-Diagramm – PrivacyGuard](uml/use_cases.svg)
 
 ### UC-01: Text auf PII analysieren (Live-Scan)
 
