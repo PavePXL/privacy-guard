@@ -325,10 +325,10 @@ Die folgende Matrix verknüpft sämtliche Anforderungen aus dem Dokument „Anfo
 | **NFA-02** | Barrierefreiheit (WCAG 2.1 AA) | UC-01–UC-04 | Web-UI (`index.html`, `styles.css`, `app.js`) | Abnahmetest (Kontrast, Tastatur, ARIA) |
 | **NFA-03** | Effizienz (< 100 ms / 10k Zeichen) | UC-01, UC-02 | `PrivacyGuardFacade` + Core-Pipeline | Automatisierter Performance-Test |
 | **NFA-04** | Standardisierte Fehlerbehandlung | UC-01–UC-04 | FastAPI-Exception-Handler | Systemtest (HTTP 400 / 413 / 422) |
-| **NFA-05** | Container-Betrieb (Non-Root) | Alle | `Dockerfile`, `docker-compose.yml`, `/health` | Container-Build und Healthcheck-Test |
-| **NFA-06** | Sprachkonvention (DE / EN) | Alle | Gesamtes Repository und Web-UI | Pull-Request-Review und Linting |
-| **NFA-07** | Wartbarkeit und Erweiterbarkeit (OCP) | Alle | `BaseRecognizer`, `AnonymizationStrategy`, Facade | Code-Review und Architekturprüfung |
-| **NFA-08** | Datenschutz (Zero-Retention) | Alle | RAM-only Uploads, Safe-Logging-Handler | Systemtest (Log-Inspektion ohne PII) |
+| **NFA-05** | Container-Betrieb (Non-Root) | UC-01–UC-04  | `Dockerfile`, `docker-compose.yml`, `/health` | Container-Build und Healthcheck-Test |
+| **NFA-06** | Sprachkonvention (DE / EN) | UC-01–UC-04  | Gesamtes Repository und Web-UI | Pull-Request-Review und Linting |
+| **NFA-07** | Wartbarkeit und Erweiterbarkeit (OCP) | UC-01–UC-04  | `BaseRecognizer`, `AnonymizationStrategy`, Facade | Code-Review und Architekturprüfung |
+| **NFA-08** | Datenschutz (Zero-Retention) | UC-01–UC-04  | RAM-only Uploads, Safe-Logging-Handler | Systemtest (Log-Inspektion ohne PII) |
 
 ---
 
