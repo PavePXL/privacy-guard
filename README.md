@@ -91,7 +91,7 @@ pytest --cov=app --cov-report=term-missing
 
 ## Einsatz von KI-Werkzeugen
 
-Bei der Erstellung der Dokumentation und der Entwicklung dieses Projekts werden auf Basis unserer eigenen fachlichen Vorarbeiten unterstützend KI-Modelle (v. a. Gemini 4 Neon) eingesetzt, insbesondere für Strukturierung, Textentwürfe, PlantUML-Diagramme, Boilerplate-Code, Tests und Review-Checks. 
-Die Werkzeuge dienen dabei ausschließlich als Assistenz mit Vorschlagscharakter; alle fachlichen Entscheidungen zu Scope, Architektur und Sicherheit werden im Team getroffen. 
-Sämtliche KI-gestützten Inhalte werden vor der Übernahme vollständig im Team geprüft, angepasst und über automatisierte Tests sowie Pull-Request-Reviews abgesichert. 
+Bei der Erstellung der Dokumentation und der Entwicklung dieses Projekts werden auf Basis unserer eigenen fachlichen Vorarbeiten unterstützend KI-Modelle (v. a. Gemini 4 Neon) eingesetzt, insbesondere für Strukturierung, Textentwürfe, PlantUML-Diagramme, Boilerplate-Code, Tests und Review-Checks. \
+Die Werkzeuge dienen dabei ausschließlich als Assistenz mit Vorschlagscharakter; alle fachlichen Entscheidungen zu Scope, Architektur und Sicherheit werden im Team getroffen. \
+Sämtliche KI-gestützten Inhalte werden vor der Übernahme vollständig im Team geprüft, angepasst und über automatisierte Tests sowie Pull-Request-Reviews abgesichert. \
 Gemäß DSGVO werden in Prompts ausschließlich synthetische Beispieldaten und keinerlei echte personenbezogene oder vertrauliche Daten verwendet.
