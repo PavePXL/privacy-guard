@@ -1,8 +1,8 @@
-# Anforderungsanalyse und Vision-Dokument – PrivacyGuard
+# Anforderungsanalyse und Vision-Dokument: PrivacyGuard
 
 | Metadaten | Details |
 | :--- | :--- |
-| **Projektname** | PrivacyGuard – Modularer PII-Detection und Anonymization Service |
+| **Projektname** | PrivacyGuard: Modularer PII-Detection- und Anonymization-Service |
 | **Modul** | Software Engineering I (SWE 1.1, WS 2026) |
 | **Team** | Johannes, Adam, Gina |
 | **Version** | 1.0 |
@@ -60,14 +60,14 @@ PrivacyGuard arbeitet als eigenständiger, zustandsloser Dienst (REST-API und in
 | **Zero-Retention** | Architekturprinzip, bei dem Eingabedaten weder in einer Datenbank noch im Dateisystem oder in Server-Logs dauerhaft gespeichert werden. |
 | **ReDoS** | *Regular Expression Denial of Service*: Angriff oder Fehlerfall, bei dem ungünstige reguläre Ausdrücke zu exponentieller Laufzeit (Catastrophic Backtracking) führen. |
 | **Mod-97 (ISO 7064)** | Mathematisches Prüfziffernverfahren zur Validierung von IBANs, um zufällige Zeichenketten als Fehlalarme auszuschließen [3]. |
-| **Luhn-Algorithmus** | Mathematisches Prüfsummenverfahren (Mod-10) zur Validierung von Kreditkartennummern gemäß ISO/IEC 7812-1 [7]. |
+| **Luhn-Algorithmus** | Mathematisches Prüfsummenverfahren (Mod-10) zur Validierung von Kreditkartennummern gemäß ISO/IEC 7812-1 [6]. |
 | **Allowlist / Whitelist** | Liste explizit freigegebener Zeichenketten oder Domains (z. B. `support@firma.de`), die bei der Erkennung ignoriert werden. |
 | **WCAG 2.1 AA** | *Web Content Accessibility Guidelines*: internationaler Standard für barrierefreie Web-Oberflächen (u. a. Kontrast >= 4,5:1, Tastaturbedienbarkeit, Screenreader-Support) [2]. |
 | **MoSCoW** | Priorisierungsmethode: Must-Have (Pflicht für v1.0), Should-Have (wichtig, aber nicht abgabekritisch), Could-Have (optional), Won't-Have (explizit ausgeschlossen). |
 
 ---
 
-## 4. Nutzeranforderungen (User Requirements)
+## 4. Nutzeranforderungen
 
 Die folgenden Nutzeranforderungen beschreiben die erwarteten Dienste aus Sicht der Anwender in verständlicher Alltagssprache:
 
@@ -85,25 +85,25 @@ Abbildung 1 zeigt das schematische UI-Wireframe der Web-Oberfläche mit zentrale
 
 ---
 
-## 5. Funktionale Systemanforderungen (System Requirements)
+## 5. Funktionale Systemanforderungen
 
 Jede Anforderung besitzt eine eindeutige ID zur Rückverfolgbarkeit (Traceability), eine MoSCoW-Priorität und prüfbare Akzeptanzkriterien.
 
-### 5.1 Erkennung von PII-Datentypen (Detection)
+### 5.1 Erkennung von PII-Datentypen
 
-| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium (prüfbar) |
+| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium |
 | :--- | :--- | :---: | :--- | :--- |
 | **FA-01** | E-Mail-Erkennung | **Must** | Das System erkennt E-Mail-Adressen im Eingabetext mittels regulärem Ausdruck. | Gültige E-Mails (z. B. `max.mustermann@example.de`) werden mit Start-/End-Index und Typ `EMAIL` erkannt; normale Wörter mit `@` ohne gültige Domain werden ignoriert. |
 | **FA-02** | IBAN-Erkennung (Mod-97) | **Must** | Das System erkennt deutsche und internationale IBANs (mit und ohne Leerzeichen) und validiert sie über die Mod-97-Prüfziffer [3]. | Gültige IBANs werden als `IBAN` erkannt; syntaktisch ähnliche Zeichenketten mit falscher Prüfziffer erzeugen keinen Treffer (False-Positive-Schutz). |
-| **FA-03** | Kreditkarten-Erkennung (Luhn) | **Must** | Das System erkennt gängige Kreditkartennummern (z. B. Visa, Mastercard) und prüft sie mittels Luhn-Algorithmus [7]. | Gültige Kartennummern (auch mit Leerzeichen oder Bindestrichen) werden als `CREDIT_CARD` erkannt; zufällige 16-stellige Zahlen ohne gültige Luhn-Prüfsumme werden ignoriert. |
-| **FA-04** | IP-Adressen-Erkennung | **Must** | Das System erkennt IPv4- und IPv6-Adressen im Text [7]. | Gültige IPv4- (0–255 je Oktett) und IPv6-Adressen werden als `IP_ADDRESS` erkannt; ungültige Oktette (z. B. `999.1.2.3`) werden nicht gematcht. |
+| **FA-03** | Kreditkarten-Erkennung (Luhn) | **Must** | Das System erkennt gängige Kreditkartennummern (z. B. Visa, Mastercard) und prüft sie mittels Luhn-Algorithmus [6]. | Gültige Kartennummern (auch mit Leerzeichen oder Bindestrichen) werden als `CREDIT_CARD` erkannt; zufällige 16-stellige Zahlen ohne gültige Luhn-Prüfsumme werden ignoriert. |
+| **FA-04** | IP-Adressen-Erkennung | **Must** | Das System erkennt IPv4- und IPv6-Adressen im Text [6]. | Gültige IPv4- (0–255 je Oktett) und IPv6-Adressen werden als `IP_ADDRESS` erkannt; ungültige Oktette (z. B. `999.1.2.3`) werden nicht gematcht. |
 | **FA-05** | Telefonnummern-Erkennung | **Should** | Das System erkennt deutsche und internationale Telefonnummern (z. B. `+49`, `0171...`). | Gängige DE- und E.164-Formate werden erkannt, ohne reine Datumsangaben oder kurze Bestellnummern fälschlich zu markieren. |
 | **FA-06** | Deutsche Steuer-ID | **Should** | Das System erkennt 11-stellige deutsche Steuer-Identifikationsnummern inkl. Prüfziffernvalidierung (ISO 7064) [3]. | Gültige 11-stellige Steuer-IDs werden als `TAX_ID` erkannt; ungültige Prüfziffern werden verworfen. |
 | **FA-07** | Erweiterte PII-Muster | **Could** | Optionale Erkennung weiterer Typen: Sozialversicherungsnummer, Geburtsdaten mit Kontextwort („geb. am“), DE-KFZ-Kennzeichen, Personennamen über Kontextwörter/Liste (ohne ML) sowie benutzerdefinierte Regex-Regeln. | Jeder optionale Recognizer implementiert das einheitliche Erkennungs-Interface und verletzt keine ReDoS-Sicherheitsgrenzen (NFA-01). |
 
-### 5.2 Bereinigungsstrategien (Anonymization)
+### 5.2 Bereinigungsstrategien
 
-| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium (prüfbar) |
+| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium |
 | :--- | :--- | :---: | :--- | :--- |
 | **FA-08** | Strategie: Masking | **Must** | Erkannte Werte werden vollständig oder teilweise durch Platzhalterzeichen (z. B. `***` oder `DE89 *** 1234`) geschwärzt. | Im Ausgabetext ist der sensible Kernwert nicht mehr lesbar; bei Teilmaskierung bleiben nur definierte Randzeichen erhalten. |
 | **FA-09** | Strategie: Replace | **Must** | Erkannte Werte werden durch ein standardisiertes Typ-Tag (z. B. `<EMAIL>`, `<IBAN>`) ersetzt. | Jede erkannte Fundstelle wird exakt durch `<{ENTITY_TYPE}>` ersetzt. |
@@ -113,7 +113,7 @@ Jede Anforderung besitzt eine eindeutige ID zur Rückverfolgbarkeit (Traceabilit
 
 ### 5.3 Verarbeitung, API und Benutzeroberfläche
 
-| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium (prüfbar) |
+| ID | Bezeichnung | Priorität | Beschreibung | Akzeptanzkriterium |
 | :--- | :--- | :---: | :--- | :--- |
 | **FA-13** | Live-Analyse und Maskierung im Web-UI | **Must** | Das Web-UI bietet einen zweistufigen Ablauf: (1) Scan mit visueller (farblicher und textueller) Markierung aller Treffer; (2) Auslösen der Bereinigung auf Basis der gewählten Strategien. | Nach Klick auf „Scannen“ werden alle Fundstellen im Text markiert angezeigt; erst nach Klick auf „Bereinigen“ wird der anonymisierte Ausgabetext erzeugt. |
 | **FA-14** | Statistik / Audit-Summary und Sortierung | **Must** | Nach jedem Scan zeigt das System eine kompakte Zusammenfassung (Anzahl Treffer je Typ, Gesamtzahl, Laufzeit in ms) sowie eine sortierbare Trefferliste (Dropdown/Filter nach Typ, Häufigkeit oder Textreihenfolge). | Die angezeigten Zähler stimmen exakt mit den gefundenen Entitäten überein; ein Wechsel der Sortieroption ordnet die Trefferliste direkt korrekt neu. |
@@ -178,7 +178,7 @@ Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind na
 | **Akteur** | Endnutzer (Web-UI) oder externer API-Client |
 | **Ziel** | Alle im Eingabetext enthaltenen PII-Daten identifizieren und übersichtlich anzeigen, ohne den Text bereits zu verändern. |
 | **Vorbedingung** | PrivacyGuard-Dienst ist erreichbar; Eingabetext liegt als UTF-8-Text vor. |
-| **Hauptszenario (Happy Path)** | 1. Akteur gibt Text in das Eingabefeld ein (oder sendet ihn per REST-Request) und startet den Scan.<br>2. System prüft Payload-Größe (≤ 1 MB) und Zeichenanzahl (≤ 50.000 Zeichen).<br>3. System führt alle aktiven Recognizer (FA-01 bis FA-04) aus.<br>4. System filtert Einträge der Allowlist (FA-15) heraus und löst Überlappungen deterministisch auf (FA-17).<br>5. System liefert Fundstellen (Typ, Position, Wert, Konfidenz) sowie Statistik (Anzahl je Typ, Dauer in ms) zurück.<br>6. Web-UI hebt Fundstellen farblich und mit Text-Badges hervor und füllt die Trefferliste. |
+| **Hauptszenario (Normalablauf)** | 1. Akteur gibt Text in das Eingabefeld ein (oder sendet ihn per REST-Request) und startet den Scan.<br>2. System prüft Payload-Größe (≤ 1 MB) und Zeichenanzahl (≤ 50.000 Zeichen).<br>3. System führt alle aktiven Recognizer (FA-01 bis FA-04) aus.<br>4. System filtert Einträge der Allowlist (FA-15) heraus und löst Überlappungen deterministisch auf (FA-17).<br>5. System liefert Fundstellen (Typ, Position, Wert, Konfidenz) sowie Statistik (Anzahl je Typ, Dauer in ms) zurück.<br>6. Web-UI hebt Fundstellen farblich und mit Text-Badges hervor und füllt die Trefferliste. |
 | **Alternativszenario** | A1 (Keine PII gefunden): Der Text enthält keine sensiblen Daten. System liefert eine leere Trefferliste und zeigt im UI die Meldung „Keine sensiblen Daten gefunden“ an. |
 | **Ausnahmeszenarien (Exceptions)** | E1 (Leerer Text): Eingabetext ist leer oder besteht nur aus Leerzeichen → System bricht ab, liefert HTTP 422 Unprocessable Entity und zeigt einen Hinweis im UI.<br>E2 (Größenlimit überschritten): Payload > 1 MB oder Text > 50.000 Zeichen → System lehnt Verarbeitung ab und liefert HTTP 413 Payload Too Large (NFA-01). |
 | **Nachbedingung** | Scan-Ergebnis ist sichtbar; keine Eingabedaten wurden gespeichert oder geloggt (NFA-08). |
@@ -190,7 +190,7 @@ Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind na
 | **Akteur** | Endnutzer (Web-UI) oder externer API-Client |
 | **Ziel** | Sensible Daten im Text gemäß den gewählten Strategien (global oder je Datentyp) datenschutzkonform transformieren. |
 | **Vorbedingung** | Gültiger Eingabetext (und im Web-UI idealerweise vorheriger Scan aus UC-01). |
-| **Hauptszenario (Happy Path)** | 1. Akteur wählt eine globale Standardstrategie und/oder individuelle Strategien pro PII-Typ (FA-12, z. B. `EMAIL` → Hashing, `IBAN` → Masking).<br>2. Akteur startet die Bereinigung.<br>3. System erkennt und bereinigt alle relevanten Fundstellen (von hinten nach vorne, um Zeichenindizes stabil zu halten) mithilfe der gewählten Strategien (FA-08 bis FA-11).<br>4. System gibt den bereinigten Text sowie die aktualisierte Audit-Statistik zurück.<br>5. Web-UI zeigt den bereinigten Text an und aktualisiert die `aria-live`-Statusmeldung für Screenreader. |
+| **Hauptszenario (Normalablauf)** | 1. Akteur wählt eine globale Standardstrategie und/oder individuelle Strategien pro PII-Typ (FA-12, z. B. `EMAIL` → Hashing, `IBAN` → Masking).<br>2. Akteur startet die Bereinigung.<br>3. System erkennt und bereinigt alle relevanten Fundstellen (von hinten nach vorne, um Zeichenindizes stabil zu halten) mithilfe der gewählten Strategien (FA-08 bis FA-11).<br>4. System gibt den bereinigten Text sowie die aktualisierte Audit-Statistik zurück.<br>5. Web-UI zeigt den bereinigten Text an und aktualisiert die `aria-live`-Statusmeldung für Screenreader. |
 | **Alternativszenario** | A1 (Nur Standardstrategie): Akteur wählt keine typ-spezifische Zuordnung → System wendet die globale Standardstrategie (z. B. Masking) auf alle erkannten PII-Typen an. |
 | **Ausnahmeszenarien (Exceptions)** | E1 (Unbekannte Strategie): API-Client übermittelt einen nicht unterstützten Strategienamen → System lehnt Request mit HTTP 400 Bad Request und Liste erlaubter Strategien ab.<br>E2 (Größenlimit / ungültiges Schema): Payload > 1 MB → HTTP 413; fehlerhaftes JSON → HTTP 422. |
 | **Nachbedingung** | Bereinigter Text steht zum Kopieren oder Herunterladen bereit; Rohdaten wurden aus dem RAM verworfen. |
@@ -202,7 +202,7 @@ Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind na
 | **Akteur** | Endnutzer (Web-UI) |
 | **Ziel** | Eine lokale `.txt`- oder `.log`-Datei bereinigen und das Ergebnis lokal als neue Datei speichern. |
 | **Vorbedingung** | Nutzer befindet sich im Web-UI und besitzt eine lokale Text- oder Log-Datei. |
-| **Hauptszenario (Happy Path)** | 1. Nutzer wählt über den Upload-Button eine `.txt`- oder `.log`-Datei aus.<br>2. System prüft Dateiendung, UTF-8-Lesbarkeit und Größenlimit (≤ 1 MB / ≤ 50.000 Zeichen).<br>3. Dateiinhalt wird in das Textfeld geladen und gemäß UC-01 analysiert.<br>4. Nutzer wählt gewünschte Strategien und führt die Bereinigung (UC-02) aus.<br>5. Nutzer klickt auf „Download“ und erhält die bereinigte Datei (z. B. `anonymized_<dateiname>.txt`). |
+| **Hauptszenario (Normalablauf)** | 1. Nutzer wählt über den Upload-Button eine `.txt`- oder `.log`-Datei aus.<br>2. System prüft Dateiendung, UTF-8-Lesbarkeit und Größenlimit (≤ 1 MB / ≤ 50.000 Zeichen).<br>3. Dateiinhalt wird in das Textfeld geladen und gemäß UC-01 analysiert.<br>4. Nutzer wählt gewünschte Strategien und führt die Bereinigung (UC-02) aus.<br>5. Nutzer klickt auf „Download“ und erhält die bereinigte Datei (z. B. `anonymized_<dateiname>.txt`). |
 | **Alternativszenario** | A1 (Direkte Anpassung): Nutzer bearbeitet nach dem Upload noch einzelne Zeilen im Textfeld oder ergänzt die Allowlist, bevor er erneut scannt und herunterlädt. |
 | **Ausnahmeszenarien (Exceptions)** | E1 (Ungültiges Dateiformat): Nutzer lädt z. B. eine `.pdf`-, `.png`- oder `.exe`-Datei hoch → System blockiert den Upload mit HTTP 400 Bad Request und verständlicher Fehlermeldung („Nur .txt- und .log-Dateien werden unterstützt“).<br>E2 (Datei zu groß): Datei überschreitet 1 MB oder 50.000 Zeichen → System lehnt Upload mit HTTP 413 Payload Too Large ab.<br>E3 (Ungültige Zeichenkodierung): Datei ist keine valide UTF-8-Textdatei → System bricht mit HTTP 400 Bad Request ab. |
 | **Nachbedingung** | Bereinigte Datei ist lokal beim Nutzer gespeichert; auf dem Server verbleibt keine Kopie. |
@@ -214,7 +214,7 @@ Die vier zentralen Interaktionen inkl. Alternativ- und Ausnahmeszenarien sind na
 | **Akteur** | Endnutzer (Web-UI) |
 | **Ziel** | Gewünschte Begriffe/Domains von der Anonymisierung ausschließen und die erkannten Treffer gezielt prüfen. |
 | **Vorbedingung** | Web-UI ist geöffnet (für die Sortierung liegt ein Scan-Ergebnis aus UC-01 vor). |
-| **Hauptszenario (Happy Path)** | 1. Nutzer trägt einen oder mehrere Begriffe bzw. Domains in das Allowlist-Feld ein (z. B. `support@firma.de`).<br>2. Nutzer führt einen erneuten Scan aus; alle übereinstimmenden Begriffe werden ignoriert (FA-15).<br>3. Nutzer wählt im Dropdown der Trefferliste eine Sortieroption (*Typ*, *Häufigkeit* oder *Reihenfolge im Text*).<br>4. Web-UI sortiert die Anzeige ohne Datenverlust neu (FA-14). |
+| **Hauptszenario (Normalablauf)** | 1. Nutzer trägt einen oder mehrere Begriffe bzw. Domains in das Allowlist-Feld ein (z. B. `support@firma.de`).<br>2. Nutzer führt einen erneuten Scan aus; alle übereinstimmenden Begriffe werden ignoriert (FA-15).<br>3. Nutzer wählt im Dropdown der Trefferliste eine Sortieroption (*Typ*, *Häufigkeit* oder *Reihenfolge im Text*).<br>4. Web-UI sortiert die Anzeige ohne Datenverlust neu (FA-14). |
 | **Alternativszenario** | A1 (Leere Allowlist): Das Allowlist-Feld bleibt leer → System wendet keine Ausschlüsse an. |
 | **Ausnahmeszenarien (Exceptions)** | E1 (Ungültige/überlange Allowlist): Übergebene Allowlist überschreitet das zulässige Format oder Limit → System gibt HTTP 422 Unprocessable Entity bzw. einen Validierungshinweis im UI aus.<br>E2 (Sortierung ohne Treffer): Nutzer wählt eine Sortieroption bei leerer Trefferliste → UI bleibt stabil und zeigt weiterhin den Leerzustand ohne Fehler an. |
 | **Nachbedingung** | Allowlist ist für die aktuelle Sitzung aktiv; Trefferliste entspricht der gewählten Sortierung. |
@@ -238,5 +238,4 @@ Die Architektur wird von Beginn an auf modulare Erweiterbarkeit (NFA-07) ausgele
 3. **ISO/IEC 7064:2003**: *Information technology – Security techniques – Check character systems*. International Organization for Standardization. (Grundlage der Mod-97-Prüfziffer für IBANs und ISO-7064-Prüfziffernverfahren.)
 4. **Europäische Union** (2016): *Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung – DSGVO)*. Amtsblatt der Europäischen Union, L 119.
 5. **Microsoft Corporation** (2024): *Microsoft Presidio – Data Protection and De-identification SDK*. https://microsoft.github.io/presidio/
-6. **Object Management Group (OMG)** (2017): *Unified Modeling Language (UML) Specification, Version 2.5.1*. https://www.omg.org/spec/UML/2.5.1/
-7. **ISO/IEC 7812-1:2017** (Luhn-Prüfsumme für Zahlungskarten) sowie **IETF RFC 791** (IPv4) und **RFC 4291** (IPv6-Adressarchitektur).
+6. **ISO/IEC 7812-1:2017** (Luhn-Prüfsumme für Zahlungskarten) sowie **IETF RFC 791** (IPv4) und **RFC 4291** (IPv6-Adressarchitektur).
